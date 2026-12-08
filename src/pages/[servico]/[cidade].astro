@@ -1,0 +1,133 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Hero from '../../components/Hero.astro';
+import AvisoServico from '../../components/AvisoServico.astro';
+import Beneficios, { type ItemBeneficio } from '../../components/Beneficios.astro';
+import ComoFunciona from '../../components/ComoFunciona.astro';
+import Faq from '../../components/Faq.astro';
+import MapaArea from '../../components/MapaArea.astro';
+import LinksInternos from '../../components/LinksInternos.astro';
+import CtaWhatsApp from '../../components/CtaWhatsApp.astro';
+import fotoHero from '../../assets/fotos/danielle-pb-1.png';
+import { infoServico } from '../../config/servicos';
+import { combinacoes, urlPara, type Combinacao } from '../../lib/matriz';
+import { faltantes, getPageContent, paragrafos } from '../../lib/content';
+import { breadcrumb, faq, lugar, service, type ItemTrilha, type JsonLd } from '../../lib/schema';
+import { garantirTamanho, localCompleto, separarDestaque, tituloComMarca } from '../../lib/textos';
+
+export function getStaticPaths() {
+  const lista = combinacoes();
+  const n = faltantes();
+  if (n > 0) console.warn(`[conteudo] faltando ${n} de ${lista.length} páginas`);
+  return lista.map((l) => ({ params: { servico: l.servico, cidade: l.cidade }, props: { l } }));
+}
+
+interface Props {
+  l: Combinacao;
+}
+
+const { l } = Astro.props;
+const c = getPageContent(l.servico, l.cidade);
+const info = infoServico(l.servico);
+const nome = `${l.servicoLabel} ${l.emLocal}`;
+const url = urlPara(l.servico, l.cidade);
+const mensagem = `Olá, Danielle! Tenho interesse em ${l.servicoLabel} ${l.emLocal}.`;
+
+const title = c ? c.title : garantirTamanho(`title fallback ${url}`, tituloComMarca(nome), 10, 60);
+const description = c
+  ? c.description
+  : garantirTamanho(
+      `description fallback ${url}`,
+      `${nome}, Brasília – DF: treino a domicílio com a personal Danielle Camargos. Agende sua avaliação.`,
+      50,
+      155,
+    );
+const h1 = c ? c.h1 : nome;
+const { titulo, destaque } = separarDestaque(h1, l.cidadeLabel);
+const subtitulo = c
+  ? c.hero_subtitle
+  : `Atendimento individual a domicílio ${localCompleto(l)}, com planejamento, acompanhamento de perto e ajustes conforme a sua evolução.`;
+
+const iconesDestaque = ['halter', 'batimento', 'lotus'] as const;
+const destaques: ItemBeneficio[] | undefined = c?.destaques.map((texto, i) => ({ icone: iconesDestaque[i % 3], texto }));
+const sobre = c ? paragrafos(c.sobre_texto) : [info.resumo];
+
+const trilha: ItemTrilha[] = [
+  { nome: 'Início', url: '/' },
+  { nome: l.servicoLabel, url: urlPara(l.servico) },
+  { nome: l.cidadeLabel, url },
+];
+
+const jsonLd: JsonLd[] = [
+  service({ nome, tipo: l.servicoLabel, descricao: description, url, area: lugar(l.cidadeLabel) }),
+  breadcrumb(trilha),
+];
+if (c) jsonLd.push(faq(c.faq));
+---
+
+<BaseLayout title={title} description={description} noindex={!c} jsonLd={jsonLd}>
+  <Breadcrumb itens={trilha} />
+  <Hero
+    variante="compacta"
+    titulo={titulo}
+    destaque={destaque}
+    subtitulo={subtitulo}
+    imagem={fotoHero}
+    alt="Danielle Camargos, personal trainer, em foto preto e branco com top e short roxos"
+    mensagem={mensagem}
+  />
+  <AvisoServico info={info} />
+
+  <div class="container faixa-beneficios">
+    <Beneficios variante="secao" itens={destaques} rotulo={`Destaques: ${nome}`} />
+  </div>
+
+  <section class="secao" aria-labelledby="sobre-titulo">
+    <div class="container">
+      <h2 id="sobre-titulo" class="headline">Sobre o <span class="destaque">atendimento.</span></h2>
+      <div class="prosa abertura">
+        {sobre.map((p) => <p>{p}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <ComoFunciona emLocal={l.emLocal} mostrarFoto={false} />
+
+  {c && <Faq itens={c.faq} />}
+
+  <section class="secao" aria-labelledby="area-titulo">
+    <div class="container area">
+      <div>
+        <h2 id="area-titulo" class="headline">Atendimento {l.emLocal.split(' ')[0]} <span class="destaque">{l.emLocal.split(' ').slice(1).join(' ')}.</span></h2>
+        <p class="texto-lg abertura">
+          A Danielle atende a domicílio {localCompleto(l)}. Toque no mapa para ver a região.
+        </p>
+      </div>
+      <MapaArea local={l.cidadeLabel} />
+    </div>
+  </section>
+
+  <LinksInternos combo={l} />
+
+  <CtaWhatsApp mensagem={mensagem} servico={l.servico} regiao={l.cidade} />
+</BaseLayout>
+
+<style>
+  .faixa-beneficios {
+    padding-block: var(--esp-lg) 0;
+  }
+
+  .area {
+    display: grid;
+    gap: var(--esp-lg);
+    align-items: center;
+  }
+
+  @media (min-width: 1024px) {
+    .area {
+      grid-template-columns: 1fr 1.1fr;
+      gap: var(--esp-xl);
+    }
+  }
+</style>

@@ -1,16 +1,242 @@
 ---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import Beneficios from '../components/Beneficios.astro';
+import FaixaTagline from '../components/FaixaTagline.astro';
+import CardServico from '../components/CardServico.astro';
+import ComoFunciona from '../components/ComoFunciona.astro';
+import MapaArea from '../components/MapaArea.astro';
+import Faq from '../components/Faq.astro';
+import CtaWhatsApp from '../components/CtaWhatsApp.astro';
+import Icone from '../components/Icone.astro';
+import fotoHero from '../assets/fotos/danielle-hero.png';
+import fotoSobre from '../assets/fotos/danielle-sorrindo.png';
+import { siteConfig } from '../config/siteConfig';
+import { locais, servicos, urlPara, SERVICO_PRINCIPAL } from '../lib/matriz';
+import { negocio, website } from '../lib/schema';
+import { garantirTamanho } from '../lib/textos';
+import type { FaqItem } from '../lib/content';
+
+const title = garantirTamanho('title da home', 'Personal Trainer em Brasília | Danielle Camargos', 10, 60);
+const description = garantirTamanho(
+  'description da home',
+  'Personal trainer em Brasília – DF com treino a domicílio na Asa Sul, Asa Norte, Lago Sul e mais regiões, além de consultoria online. Agende sua avaliação.',
+  50,
+  155,
+);
+
+const listaLocais = locais();
+const nomesRegioes = listaLocais.filter((l) => l.label !== siteConfig.area.cidade).map((l) => l.label);
+const regioesTexto = `${nomesRegioes.slice(0, -1).join(', ')} e ${nomesRegioes.at(-1)}`;
+
+const perguntas: FaqItem[] = [
+  {
+    pergunta: 'Em quais regiões de Brasília a Danielle atende a domicílio?',
+    resposta: `O atendimento presencial é feito em Brasília, nas regiões ${regioesTexto}. Para quem está em outra cidade, a opção é a consultoria online.`,
+  },
+  {
+    pergunta: 'Preciso ter equipamentos em casa para treinar?',
+    resposta: 'O treino é planejado a partir do espaço e dos materiais que você tem disponíveis, seja em casa, no condomínio ou na academia do prédio. Isso é conversado na avaliação inicial.',
+  },
+  {
+    pergunta: 'Como funciona a consultoria online?',
+    resposta: 'Você recebe um plano de treino individual, tira dúvidas e envia seus registros pelo WhatsApp, e a Danielle ajusta o programa conforme a sua evolução, de onde você estiver.',
+  },
+  {
+    pergunta: 'Como faço para agendar a avaliação?',
+    resposta: `Basta tocar em "Agende sua Avaliação" ou preencher o formulário no fim da página: a mensagem abre direto no WhatsApp. O atendimento é ${siteConfig.horario.display.toLowerCase()}.`,
+  },
+];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout title={title} description={description} jsonLd={[website(), negocio()]} headerSobreposto>
+  <Hero
+    variante="home"
+    titulo="Sua evolução com estratégia, saúde e"
+    destaque="performance."
+    subtitulo="Consultoria e acompanhamento individual para você conquistar mais força, definição e qualidade de vida."
+    imagem={fotoHero}
+    alt="Danielle Camargos, personal trainer, de top e short roxos em academia com iluminação roxa e o monograma DC ao fundo"
+  >
+    <div class="hero-rodape">
+      <Beneficios />
+      <FaixaTagline />
+    </div>
+  </Hero>
+
+  <section class="secao" id="servicos" aria-labelledby="servicos-titulo">
+    <div class="container">
+      <span class="eyebrow">Serviços</span>
+      <h2 id="servicos-titulo" class="headline titulo-secao">Um treino para cada <span class="destaque">objetivo.</span></h2>
+      <p class="texto-lg abertura">
+        Atendimento a domicílio em Brasília e consultoria online. Escolha o acompanhamento que combina com o seu momento.
+      </p>
+      <ul class="cards">
+        {servicos().map((s) => <li><CardServico servico={s} /></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <ComoFunciona />
+
+  <section class="secao" id="areas" aria-labelledby="areas-titulo">
+    <div class="container areas">
+      <div>
+        <span class="eyebrow">Áreas atendidas</span>
+        <h2 id="areas-titulo" class="headline titulo-secao">Atendimento a domicílio em <span class="destaque">Brasília.</span></h2>
+        <p class="texto-lg abertura">A Danielle vai até você nestas regiões do Distrito Federal:</p>
+        <ul class="regioes">
+          {
+            listaLocais.map((l) => (
+              <li>
+                <a href={urlPara(SERVICO_PRINCIPAL, l.slug)}>
+                  <Icone nome="pin" tamanho={20} />
+                  Personal trainer {l.emLocal}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <MapaArea local={siteConfig.area.cidade} />
+    </div>
+  </section>
+
+  <section class="secao" id="sobre" aria-labelledby="sobre-titulo">
+    <div class="container sobre">
+      <Image
+        class="foto-sobre"
+        src={fotoSobre}
+        alt="Danielle Camargos, personal trainer, sorrindo de óculos escuros e roupa de treino roxa, com o monograma DC ao fundo"
+        widths={[360, 540, 720]}
+        sizes="(min-width: 1024px) 420px, 100vw"
+        loading="lazy"
+        decoding="async"
+      />
+      <div>
+        <span class="eyebrow">Sobre</span>
+        <h2 id="sobre-titulo" class="headline titulo-secao">Quem é a <span class="destaque">Danielle.</span></h2>
+        {/* TODO: dados da Danielle (CREF, formação) — incluir aqui quando o dono enviar. Não inventar. */}
+        <div class="prosa abertura">
+          <p>
+            Danielle Camargos é personal trainer em Brasília e atende a domicílio e online. O trabalho é individual: cada treino
+            parte da sua rotina, do seu histórico e do objetivo que você quer alcançar.
+          </p>
+          <p>
+            Treinar com acompanhamento é ter alguém atento à sua técnica, à sua carga e ao seu ritmo, para que a evolução venha
+            com constância e segurança, sem fórmulas prontas.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <Faq itens={perguntas} />
+
+  <CtaWhatsApp />
+</BaseLayout>
+
+<style>
+  .hero-rodape {
+    display: grid;
+    gap: var(--esp-xl);
+    margin-top: var(--esp-xl);
+  }
+
+  .titulo-secao {
+    margin-top: var(--esp-sm);
+  }
+
+  .cards {
+    list-style: none;
+    padding: 0;
+    margin-top: var(--esp-lg);
+    display: grid;
+    gap: var(--esp-md);
+  }
+
+  .areas {
+    display: grid;
+    gap: var(--esp-xl);
+    align-items: center;
+  }
+
+  .regioes {
+    list-style: none;
+    padding: 0;
+    margin-top: var(--esp-md);
+    display: grid;
+    gap: 0 var(--esp-lg);
+  }
+
+  .regioes a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    border-bottom: 1px solid var(--cor-linha);
+    text-decoration: none;
+  }
+
+  .regioes a :global(svg) {
+    flex: none;
+    color: var(--cor-lilas);
+  }
+
+  .regioes a:hover {
+    color: var(--cor-lilas);
+  }
+
+  .sobre {
+    display: grid;
+    gap: var(--esp-xl);
+    align-items: center;
+  }
+
+  .foto-sobre {
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 0%;
+    border-radius: var(--raio-card);
+    justify-self: center;
+  }
+
+  @media (min-width: 640px) {
+    .cards {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .regioes {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hero-rodape {
+      flex: 1;
+      align-content: space-between;
+      margin-top: var(--esp-xl);
+    }
+
+    .cards {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .areas {
+      grid-template-columns: 1.1fr 1fr;
+    }
+
+    .regioes {
+      grid-template-columns: 1fr;
+    }
+
+    .sobre {
+      grid-template-columns: 420px 1fr;
+      gap: var(--esp-2xl);
+    }
+  }
+</style>

@@ -1,0 +1,23 @@
+---
+import { whatsappLink } from '../config/siteConfig';
+import BotaoPrimario from './BotaoPrimario.astro';
+import BotaoOutline from './BotaoOutline.astro';
+
+interface Props {
+  texto?: string;
+  mensagem?: string;
+  variante?: 'primario' | 'outline';
+  class?: string;
+}
+
+const { texto = 'Agende sua Avaliação', mensagem, variante = 'primario', class: classe } = Astro.props;
+const href = whatsappLink(mensagem);
+---
+
+{
+  variante === 'primario' ? (
+    <BotaoPrimario href={href} texto={texto} externo class={classe} />
+  ) : (
+    <BotaoOutline href={href} texto={texto} externo class={classe} />
+  )
+}

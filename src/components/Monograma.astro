@@ -1,0 +1,25 @@
+---
+import monograma from '../assets/logo/monograma.svg?raw';
+
+interface Props {
+  class?: string;
+}
+
+const { class: classe } = Astro.props;
+const svg = monograma.replace('<svg ', '<svg aria-hidden="true" focusable="false" ');
+---
+
+<span class:list={['monograma', classe]} aria-hidden="true" set:html={svg} />
+
+<style>
+  .monograma {
+    display: block;
+    line-height: 0;
+    color: var(--cor-roxo-marca);
+  }
+
+  .monograma :global(svg) {
+    width: 100%;
+    height: auto;
+  }
+</style>

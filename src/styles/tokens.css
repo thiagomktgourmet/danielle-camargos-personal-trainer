@@ -1,0 +1,60 @@
+/* Tokens do DESIGN.md — fonte única de cor, tipografia, espaço, raio e brilho. */
+:root {
+  /* Cores */
+  --cor-roxo-marca: #aa25f2;
+  --cor-lilas: #c4a5ff;
+  --cor-roxo-profundo: #2a0b45;
+  --cor-preto: #141414;
+  --cor-cinza-claro: #eaeaea;
+  --cor-branco: #ffffff;
+  --cor-linha: rgb(234 234 234 / 0.2);
+  --cor-superficie: rgb(255 255 255 / 0.04);
+  --cor-sombra-foto: rgb(20 20 20 / 0.92);
+  --degrade-destaque: linear-gradient(90deg, var(--cor-roxo-marca) 0%, var(--cor-lilas) 100%);
+
+  /* Tipografia */
+  --fonte: 'Poppins', system-ui, sans-serif;
+  --fs-display: 2.5rem;      /* 40px mobile → 64px desktop */
+  --fs-headline: 1.75rem;    /* 28px → 40px */
+  --fs-eyebrow: 0.75rem;     /* 12px → 14px */
+  --fs-body-lg: 1.0625rem;   /* 17px → 20px */
+  --fs-body: 1rem;
+  --fs-button: 1rem;         /* 16px → 18px */
+  --fs-nav: 0.9375rem;
+  --fs-tagline: 1.125rem;    /* 18px → 24px */
+  --fs-pequeno: 0.875rem;
+
+  /* Espaços */
+  --esp-xs: 8px;
+  --esp-sm: 16px;
+  --esp-md: 24px;
+  --esp-lg: 40px;
+  --esp-xl: 64px;
+  --esp-2xl: 80px;
+  --page-x: 24px;
+  --largura-max: 1280px;
+
+  /* Raios */
+  --raio-pill: 999px;
+  --raio-circulo: 50%;
+  --raio-card: 16px;
+
+  /* Brilho (único: botão primário) */
+  --brilho-roxo: 0 0 32px rgb(170 37 242 / 0.45);
+  --brilho-roxo-hover: 0 0 44px rgb(170 37 242 / 0.65);
+
+  /* Movimento */
+  --transicao: 180ms ease-out;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --fs-display: 4rem;
+    --fs-headline: 2.5rem;
+    --fs-eyebrow: 0.875rem;
+    --fs-body-lg: 1.25rem;
+    --fs-button: 1.125rem;
+    --fs-tagline: 1.5rem;
+    --page-x: 80px;
+  }
+}

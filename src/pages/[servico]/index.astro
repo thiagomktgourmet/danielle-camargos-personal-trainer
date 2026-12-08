@@ -1,0 +1,140 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Hero from '../../components/Hero.astro';
+import AvisoServico from '../../components/AvisoServico.astro';
+import Beneficios from '../../components/Beneficios.astro';
+import ComoFunciona from '../../components/ComoFunciona.astro';
+import CtaWhatsApp from '../../components/CtaWhatsApp.astro';
+import Icone from '../../components/Icone.astro';
+import fotoHero from '../../assets/fotos/danielle-pb-1.png';
+import { siteConfig } from '../../config/siteConfig';
+import { infoServico } from '../../config/servicos';
+import { locais, servicos, urlPara, type Servico } from '../../lib/matriz';
+import { breadcrumb, lugar, service, type ItemTrilha } from '../../lib/schema';
+import { garantirTamanho, tituloComMarca } from '../../lib/textos';
+
+export function getStaticPaths() {
+  return servicos().map((s) => ({ params: { servico: s.slug }, props: { servico: s } }));
+}
+
+interface Props {
+  servico: Servico;
+}
+
+const { servico } = Astro.props;
+const info = infoServico(servico.slug);
+const nome = `${servico.label} em ${siteConfig.area.display}`;
+const url = urlPara(servico.slug);
+const title = garantirTamanho(`title do hub ${servico.slug}`, tituloComMarca(nome), 10, 60);
+const description = garantirTamanho(
+  `description do hub ${servico.slug}`,
+  `${servico.label} em Brasília – DF com a Danielle Camargos: treino a domicílio em 9 regiões e consultoria online. Agende sua avaliação.`,
+  50,
+  155,
+);
+const trilha: ItemTrilha[] = [
+  { nome: 'Início', url: '/' },
+  { nome: servico.label, url },
+];
+const listaLocais = locais();
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  jsonLd={[
+    service({ nome, tipo: servico.label, descricao: info.resumo, url, area: listaLocais.map((l) => lugar(l.label)) }),
+    breadcrumb(trilha),
+  ]}
+>
+  <Breadcrumb itens={trilha} />
+  <Hero
+    variante="compacta"
+    titulo={`${servico.label} em`}
+    destaque={`${siteConfig.area.display}`}
+    subtitulo={info.resumo}
+    imagem={fotoHero}
+    alt="Danielle Camargos, personal trainer, em foto preto e branco com top e short roxos"
+    mensagem={`Olá, Danielle! Tenho interesse em ${servico.label} em Brasília.`}
+  />
+  <AvisoServico info={info} />
+
+  <div class="container faixa-beneficios">
+    <Beneficios variante="secao" />
+  </div>
+
+  <section class="secao" aria-labelledby="regioes-titulo">
+    <div class="container">
+      <h2 id="regioes-titulo" class="headline">{servico.label}: escolha sua <span class="destaque">região.</span></h2>
+      <p class="texto-lg abertura">Atendimento a domicílio nestas regiões de Brasília. Para outras cidades, a opção é a consultoria online.</p>
+      <ul class="regioes">
+        {
+          listaLocais.map((l) => (
+            <li>
+              <a href={urlPara(servico.slug, l.slug)}>
+                <Icone nome="pin" tamanho={20} />
+                <span>
+                  {servico.label} {l.emLocal}
+                </span>
+                <Icone nome="seta" tamanho={18} class="seta" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <ComoFunciona />
+
+  <CtaWhatsApp mensagem={`Olá, Danielle! Tenho interesse em ${servico.label} em Brasília.`} servico={servico.slug} />
+</BaseLayout>
+
+<style>
+  .faixa-beneficios {
+    padding-block: var(--esp-lg) 0;
+  }
+
+  .regioes {
+    list-style: none;
+    padding: 0;
+    margin-top: var(--esp-lg);
+    display: grid;
+    gap: 0 var(--esp-lg);
+  }
+
+  .regioes a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 56px;
+    border-bottom: 1px solid var(--cor-linha);
+    text-decoration: none;
+  }
+
+  .regioes a span {
+    flex: 1;
+  }
+
+  .regioes a :global(svg) {
+    flex: none;
+    color: var(--cor-lilas);
+  }
+
+  .regioes a:hover {
+    color: var(--cor-lilas);
+  }
+
+  @media (min-width: 768px) {
+    .regioes {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 1100px) {
+    .regioes {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

@@ -1,0 +1,83 @@
+---
+import { locais, servicos, urlPara, type Combinacao } from '../lib/matriz';
+
+interface Props {
+  combo: Combinacao;
+}
+
+const { combo } = Astro.props;
+const outrasRegioes = locais().filter((l) => l.slug !== combo.cidade);
+const outrosServicos = servicos().filter((s) => s.slug !== combo.servico);
+---
+
+<section class="secao links" aria-labelledby="links-titulo">
+  <div class="container">
+    <h2 id="links-titulo" class="sr-only">Veja também</h2>
+    <div class="grade">
+      <nav aria-labelledby="links-regioes">
+        <h3 id="links-regioes">{combo.servicoLabel}: outras regiões</h3>
+        <ul>
+          {outrasRegioes.map((l) => <li><a href={urlPara(combo.servico, l.slug)}>{combo.servicoLabel} {l.emLocal}</a></li>)}
+        </ul>
+      </nav>
+      <nav aria-labelledby="links-servicos">
+        <h3 id="links-servicos">Outros serviços {combo.emLocal}</h3>
+        <ul>
+          {outrosServicos.map((s) => <li><a href={urlPara(s.slug, combo.cidade)}>{s.label} {combo.emLocal}</a></li>)}
+        </ul>
+      </nav>
+    </div>
+  </div>
+</section>
+
+<style>
+  .links {
+    border-top: 1px solid var(--cor-linha);
+  }
+
+  .grade {
+    display: grid;
+    gap: var(--esp-lg);
+  }
+
+  h3 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    font-style: italic;
+    margin-bottom: var(--esp-sm);
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    columns: 1;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--cor-cinza-claro);
+    font-size: 0.9375rem;
+    text-decoration: underline;
+    text-decoration-color: var(--cor-linha);
+    text-underline-offset: 4px;
+  }
+
+  a:hover {
+    color: var(--cor-lilas);
+    text-decoration-color: currentColor;
+  }
+
+  @media (min-width: 1024px) {
+    .grade {
+      grid-template-columns: 1fr 1.4fr;
+      gap: var(--esp-xl);
+    }
+
+    nav:last-child ul {
+      columns: 2;
+      column-gap: var(--esp-lg);
+    }
+  }
+</style>
