@@ -1,0 +1,123 @@
+---
+import { Image } from 'astro:assets';
+import Icone from './Icone.astro';
+import fotoTreino from '../assets/fotos/danielle-treino.png';
+
+interface Props {
+  /** Local para contextualizar o texto (ex.: "na Asa Sul"). */
+  emLocal?: string;
+  mostrarFoto?: boolean;
+}
+
+const { emLocal = 'em Brasília', mostrarFoto = true } = Astro.props;
+const etapas = [
+  {
+    icone: 'casa' as const,
+    titulo: 'A domicílio',
+    texto: `A Danielle vai até você ${emLocal}: em casa, no condomínio ou na academia do prédio. Você treina no seu espaço, com o acompanhamento de perto em cada sessão.`,
+  },
+  {
+    icone: 'celular' as const,
+    titulo: 'Online',
+    texto: 'Para quem prefere mais autonomia ou está fora da área de atendimento: plano de treino individual, orientação pelo WhatsApp e ajustes conforme a sua evolução.',
+  },
+  {
+    icone: 'prancheta' as const,
+    titulo: 'Começa pela avaliação',
+    texto: 'Antes do primeiro treino, uma conversa sobre rotina, histórico de saúde e objetivos. É a partir dela que o planejamento é montado.',
+  },
+];
+---
+
+<section class="secao" id="como-funciona" aria-labelledby="como-titulo">
+  <div class="container grade">
+    <div>
+      <h2 id="como-titulo" class="headline">Como <span class="destaque">funciona.</span></h2>
+      <ol class="etapas">
+        {
+          etapas.map((e) => (
+            <li>
+              <Icone nome={e.icone} tamanho={32} traco={1.4} class="icone" />
+              <div>
+                <h3>{e.titulo}</h3>
+                <p>{e.texto}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+    {
+      mostrarFoto && (
+        <Image
+          class="foto"
+          src={fotoTreino}
+          alt="Danielle Camargos treinando em academia com iluminação roxa"
+          widths={[360, 540, 720]}
+          sizes="(min-width: 1024px) 460px, 100vw"
+          loading="lazy"
+          decoding="async"
+        />
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .grade {
+    display: grid;
+    gap: var(--esp-xl);
+    align-items: center;
+  }
+
+  .etapas {
+    list-style: none;
+    padding: 0;
+    margin-top: var(--esp-lg);
+    display: grid;
+    gap: var(--esp-lg);
+  }
+
+  li {
+    display: flex;
+    gap: var(--esp-md);
+  }
+
+  .icone {
+    flex: none;
+    color: var(--cor-lilas);
+  }
+
+  h3 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  p {
+    max-width: 52ch;
+    color: var(--cor-cinza-claro);
+    line-height: 1.55;
+  }
+
+  .foto {
+    width: 100%;
+    max-width: 460px;
+    height: auto;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    object-position: 50% 20%;
+    border-radius: var(--raio-card);
+    justify-self: center;
+  }
+
+  @media (min-width: 1024px) {
+    .grade {
+      grid-template-columns: 1.3fr 1fr;
+    }
+
+    .foto {
+      justify-self: end;
+    }
+  }
+</style>

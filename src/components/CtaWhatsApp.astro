@@ -1,0 +1,65 @@
+---
+import BotaoWhatsApp from './BotaoWhatsApp.astro';
+import FormWhatsApp from './FormWhatsApp.astro';
+
+interface Props {
+  titulo?: string;
+  destaque?: string;
+  texto?: string;
+  mensagem?: string;
+  servico?: string;
+  regiao?: string;
+}
+
+const {
+  titulo = 'Vamos começar? Agende sua',
+  destaque = 'avaliação.',
+  texto = 'Conte seu objetivo e sua região. A Danielle responde pelo WhatsApp para combinar a primeira avaliação.',
+  mensagem,
+  servico,
+  regiao,
+} = Astro.props;
+---
+
+<section class="secao cta" id="contato" aria-labelledby="cta-titulo">
+  <div class="container grade">
+    <div>
+      <h2 id="cta-titulo" class="headline">{titulo} <span class="destaque">{destaque}</span></h2>
+      <p class="texto-lg abertura">{texto}</p>
+      <div class="botao">
+        <BotaoWhatsApp mensagem={mensagem} />
+      </div>
+    </div>
+    <div class="painel">
+      <p class="painel-titulo">Ou monte sua mensagem:</p>
+      <FormWhatsApp servico={servico} regiao={regiao} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta {
+    border-top: 1px solid var(--cor-linha);
+  }
+
+  .grade {
+    display: grid;
+    gap: var(--esp-xl);
+  }
+
+  .botao {
+    margin-top: var(--esp-lg);
+  }
+
+  .painel-titulo {
+    margin-bottom: var(--esp-md);
+    font-weight: 500;
+  }
+
+  @media (min-width: 1024px) {
+    .grade {
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+    }
+  }
+</style>

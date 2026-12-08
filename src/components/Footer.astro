@@ -1,0 +1,154 @@
+---
+import { siteConfig } from '../config/siteConfig';
+import { locais, servicos, urlPara, SERVICO_PRINCIPAL, servicoPorSlug } from '../lib/matriz';
+import Logo from './Logo.astro';
+import Icone from './Icone.astro';
+
+const principal = servicoPorSlug(SERVICO_PRINCIPAL);
+const ano = new Date().getFullYear();
+---
+
+<footer class="rodape">
+  <div class="container grade">
+    <section class="nap" aria-labelledby="rodape-contato">
+      <a class="marca" href="/" aria-label={`${siteConfig.name} — página inicial`}><Logo /></a>
+      <h2 id="rodape-contato" class="sr-only">Contato</h2>
+      <p class="nome">{siteConfig.name}</p>
+      <ul class="lista-contato">
+        <li>
+          <Icone nome="telefone" tamanho={18} />
+          <a href={`tel:${siteConfig.telefone.e164}`}>{siteConfig.telefone.display}</a>
+        </li>
+        <li>
+          <Icone nome="whatsapp" tamanho={18} />
+          <a href={siteConfig.whatsapp.url} target="_blank" rel="noopener">WhatsApp<span class="sr-only"> (abre em nova aba)</span></a>
+        </li>
+        <li>
+          <Icone nome="email" tamanho={18} />
+          <a href={`mailto:${siteConfig.email}`}>{siteConfig.email}</a>
+        </li>
+        <li>
+          <Icone nome="pin" tamanho={18} />
+          <span>{siteConfig.area.display}</span>
+        </li>
+        <li>
+          <Icone nome="relogio" tamanho={18} />
+          <span>{siteConfig.horario.display}</span>
+        </li>
+        <li>
+          <Icone nome="instagram" tamanho={18} />
+          <a href={siteConfig.instagram} target="_blank" rel="noopener">Instagram<span class="sr-only"> (abre em nova aba)</span></a>
+        </li>
+        <li>
+          <Icone nome="pin" tamanho={18} />
+          <a href={siteConfig.googleBusiness} target="_blank" rel="noopener">Perfil no Google<span class="sr-only"> (abre em nova aba)</span></a>
+        </li>
+      </ul>
+      <p class="atendimento">Atendimento a domicílio em {siteConfig.area.display} e consultoria online.</p>
+    </section>
+
+    <nav class="coluna" aria-labelledby="rodape-servicos">
+      <h2 id="rodape-servicos" class="titulo">Serviços</h2>
+      <ul>
+        {servicos().map((s) => <li><a href={urlPara(s.slug)}>{s.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <nav class="coluna" aria-labelledby="rodape-regioes">
+      <h2 id="rodape-regioes" class="titulo">{principal.label}</h2>
+      <ul>
+        {locais().map((l) => <li><a href={urlPara(principal.slug, l.slug)}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+  </div>
+  <div class="container base">
+    <p>© {ano} {siteConfig.name}. Todos os direitos reservados.</p>
+  </div>
+</footer>
+
+<style>
+  .rodape {
+    border-top: 1px solid var(--cor-linha);
+    padding-top: var(--esp-xl);
+    color: var(--cor-cinza-claro);
+    font-size: var(--fs-pequeno);
+  }
+
+  .grade {
+    display: grid;
+    gap: var(--esp-lg);
+  }
+
+  .marca {
+    display: block;
+    width: 200px;
+    margin-bottom: var(--esp-md);
+  }
+
+  .nome {
+    color: var(--cor-branco);
+    font-weight: 500;
+    font-size: var(--fs-body);
+    margin-bottom: var(--esp-sm);
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .lista-contato li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 44px;
+  }
+
+  .lista-contato :global(svg) {
+    flex: none;
+    color: var(--cor-lilas);
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: var(--cor-lilas);
+    text-decoration: underline;
+  }
+
+  .lista-contato a,
+  .coluna a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .coluna a {
+    min-height: 40px;
+  }
+
+  .atendimento {
+    margin-top: var(--esp-sm);
+  }
+
+  .titulo {
+    color: var(--cor-branco);
+    font-size: var(--fs-body);
+    font-weight: 600;
+    margin-bottom: var(--esp-xs);
+  }
+
+  .base {
+    margin-top: var(--esp-xl);
+    padding-block: var(--esp-md);
+    border-top: 1px solid var(--cor-linha);
+  }
+
+  @media (min-width: 768px) {
+    .grade {
+      grid-template-columns: 1.3fr 1fr 1fr;
+    }
+  }
+</style>

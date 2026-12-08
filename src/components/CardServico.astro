@@ -1,0 +1,86 @@
+---
+import Icone from './Icone.astro';
+import { infoServico } from '../config/servicos';
+import { urlPara, type Servico } from '../lib/matriz';
+
+interface Props {
+  servico: Servico;
+}
+
+const { servico } = Astro.props;
+const info = infoServico(servico.slug);
+---
+
+<article class="card">
+  <Icone nome={info.icone} tamanho={36} traco={1.4} class="icone" />
+  <h3><a href={urlPara(servico.slug)}>{servico.label}</a></h3>
+  <p>{info.resumo}</p>
+  <span class="mais" aria-hidden="true">Ver detalhes <Icone nome="seta" tamanho={16} traco={1.75} /></span>
+</article>
+
+<style>
+  .card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--esp-sm);
+    height: 100%;
+    padding: var(--esp-md);
+    border: 1px solid var(--cor-linha);
+    border-radius: var(--raio-card);
+    background: var(--cor-superficie);
+    transition: border-color var(--transicao);
+  }
+
+  .card:hover,
+  .card:focus-within {
+    border-color: var(--cor-roxo-marca);
+  }
+
+  .icone {
+    color: var(--cor-lilas);
+  }
+
+  h3 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  h3 a {
+    text-decoration: none;
+  }
+
+  /* O card inteiro é clicável pelo link do título. */
+  h3 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+  }
+
+  h3 a:focus-visible {
+    outline: none;
+  }
+
+  .card:has(a:focus-visible) {
+    outline: 2px solid var(--cor-lilas);
+    outline-offset: 3px;
+  }
+
+  p {
+    flex: 1;
+    color: var(--cor-cinza-claro);
+    font-size: 0.9375rem;
+    line-height: 1.55;
+  }
+
+  .mais {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--cor-lilas);
+    font-size: var(--fs-pequeno);
+    font-weight: 500;
+  }
+</style>

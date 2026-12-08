@@ -1,0 +1,61 @@
+---
+import type { ItemTrilha } from '../lib/schema';
+
+interface Props {
+  itens: ItemTrilha[];
+}
+
+const { itens } = Astro.props;
+---
+
+<nav class="trilha container" aria-label="Trilha">
+  <ol>
+    {
+      itens.map((it, i) => (
+        <li>
+          {i < itens.length - 1 ? <a href={it.url}>{it.nome}</a> : <span aria-current="page">{it.nome}</span>}
+        </li>
+      ))
+    }
+  </ol>
+</nav>
+
+<style>
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    list-style: none;
+    padding: 0;
+    font-size: var(--fs-pequeno);
+    color: var(--cor-cinza-claro);
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+  }
+
+  li + li::before {
+    content: '›';
+    margin-inline: 10px;
+    color: var(--cor-lilas);
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    text-decoration: underline;
+    text-decoration-color: var(--cor-linha);
+    text-underline-offset: 4px;
+  }
+
+  a:hover {
+    color: var(--cor-lilas);
+  }
+
+  [aria-current] {
+    color: var(--cor-branco);
+  }
+</style>

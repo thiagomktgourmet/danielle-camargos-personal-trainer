@@ -1,0 +1,163 @@
+---
+import { locais, servicos } from '../lib/matriz';
+
+interface Props {
+  servico?: string;
+  regiao?: string;
+}
+
+const { servico, regiao } = Astro.props;
+---
+
+<form class="form" data-form-whatsapp novalidate>
+  <div class="campo">
+    <label for="wa-nome">Seu nome</label>
+    <input id="wa-nome" name="nome" type="text" autocomplete="given-name" required maxlength="60" aria-describedby="wa-erro" />
+  </div>
+  <div class="campo">
+    <label for="wa-regiao">Região</label>
+    <select id="wa-regiao" name="regiao" required aria-describedby="wa-erro">
+      <option value="" selected={!regiao}>Selecione a região</option>
+      {locais().map((l) => <option value={l.label} selected={l.slug === regiao}>{l.label}</option>)}
+      <option value="Online (outra cidade)">Online (outra cidade)</option>
+    </select>
+  </div>
+  <div class="campo">
+    <label for="wa-objetivo">Objetivo</label>
+    <select id="wa-objetivo" name="objetivo" required aria-describedby="wa-erro">
+      <option value="" selected={!servico}>Selecione o serviço</option>
+      {servicos().map((s) => <option value={s.label} selected={s.slug === servico}>{s.label}</option>)}
+    </select>
+  </div>
+  <p id="wa-erro" class="erro" aria-live="polite" data-erro></p>
+  <button class="enviar" type="submit">
+    Enviar pelo WhatsApp
+    <span class="sr-only"> (abre o WhatsApp em nova aba)</span>
+  </button>
+</form>
+
+<script>
+  import { whatsappLink } from '../config/siteConfig';
+
+  const form = document.querySelector<HTMLFormElement>('[data-form-whatsapp]');
+  const erro = form?.querySelector<HTMLElement>('[data-erro]');
+  if (form && erro) {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const dados = new FormData(form);
+      const nome = String(dados.get('nome') ?? '').trim();
+      const regiao = String(dados.get('regiao') ?? '');
+      const objetivo = String(dados.get('objetivo') ?? '');
+      const campos = form.querySelectorAll<HTMLInputElement | HTMLSelectElement>('input, select');
+      campos.forEach((c) => c.removeAttribute('aria-invalid'));
+
+      const faltando: string[] = [];
+      const marcar = (nomeCampo: string, rotulo: string) => {
+        form.querySelector(`[name="${nomeCampo}"]`)?.setAttribute('aria-invalid', 'true');
+        faltando.push(rotulo);
+      };
+      if (!nome) marcar('nome', 'seu nome');
+      if (!regiao) marcar('regiao', 'a região');
+      if (!objetivo) marcar('objetivo', 'o objetivo');
+
+      if (faltando.length > 0) {
+        erro.textContent = `Preencha ${faltando.join(', ')} para continuar.`;
+        form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+        return;
+      }
+
+      erro.textContent = '';
+      const mensagem = `Olá, Danielle! Meu nome é ${nome}. Sou da região: ${regiao}. Tenho interesse em: ${objetivo}. Quero agendar uma avaliação.`;
+      const url = whatsappLink(mensagem);
+      const aba = window.open(url, '_blank', 'noopener');
+      if (!aba) window.location.href = url;
+    });
+  }
+</script>
+
+<style>
+  .form {
+    display: grid;
+    gap: var(--esp-md);
+    width: 100%;
+    max-width: 520px;
+  }
+
+  .campo {
+    display: grid;
+    gap: var(--esp-xs);
+  }
+
+  label {
+    font-size: var(--fs-pequeno);
+    font-weight: 500;
+  }
+
+  input,
+  select {
+    width: 100%;
+    min-height: 52px;
+    padding: 0 var(--esp-sm);
+    border: 1px solid rgb(234 234 234 / 0.35);
+    border-radius: 12px;
+    background: var(--cor-superficie);
+    color: var(--cor-branco);
+    font-size: var(--fs-body);
+  }
+
+  select {
+    appearance: none;
+    background-image:
+      linear-gradient(45deg, transparent 50%, var(--cor-lilas) 50%),
+      linear-gradient(135deg, var(--cor-lilas) 50%, transparent 50%);
+    background-position:
+      calc(100% - 22px) 50%,
+      calc(100% - 16px) 50%;
+    background-size: 6px 6px;
+    background-repeat: no-repeat;
+    padding-right: 44px;
+  }
+
+  option {
+    background: var(--cor-preto);
+    color: var(--cor-branco);
+  }
+
+  input:hover,
+  select:hover {
+    border-color: var(--cor-lilas);
+  }
+
+  [aria-invalid='true'] {
+    border-color: var(--cor-lilas);
+    border-width: 2px;
+  }
+
+  .erro {
+    min-height: 1.4em;
+    color: var(--cor-lilas);
+    font-size: var(--fs-pequeno);
+  }
+
+  .erro:empty {
+    min-height: 0;
+    margin-top: calc(-1 * var(--esp-md));
+  }
+
+  .enviar {
+    min-height: 56px;
+    padding: 0 var(--esp-lg);
+    border: 1.5px solid var(--cor-roxo-marca);
+    border-radius: var(--raio-pill);
+    background: transparent;
+    color: var(--cor-branco);
+    font-size: var(--fs-body);
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color var(--transicao);
+  }
+
+  .enviar:hover {
+    background: var(--cor-roxo-marca);
+  }
+</style>

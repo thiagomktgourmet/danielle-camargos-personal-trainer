@@ -1,0 +1,93 @@
+---
+import Icone from './Icone.astro';
+import { siteConfig } from '../config/siteConfig';
+
+interface Props {
+  /** Nome do local (ex.: "Asa Sul" ou "Brasília"). */
+  local: string;
+}
+
+const { local } = Astro.props;
+const consulta = local === siteConfig.area.cidade ? `${local} - ${siteConfig.area.uf}` : `${local}, ${siteConfig.area.cidade} - ${siteConfig.area.uf}`;
+const src = `https://www.google.com/maps?q=${encodeURIComponent(consulta)}&output=embed`;
+const link = `https://www.google.com/maps?q=${encodeURIComponent(consulta)}`;
+const titulo = local === siteConfig.area.cidade ? `Mapa: ${siteConfig.area.display}` : `Mapa: ${local}, ${siteConfig.area.display}`;
+---
+
+<div class="mapa" data-mapa data-src={src} data-titulo={titulo}>
+  <button type="button" class="carregar" data-mapa-botao>
+    <Icone nome="pin" tamanho={28} />
+    <span>Ver mapa da área</span>
+    <span class="sr-only">: {local}</span>
+  </button>
+  <noscript>
+    <a class="link-texto" href={link} target="_blank" rel="noopener">Abrir {local} no Google Maps</a>
+  </noscript>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-mapa]').forEach((mapa) => {
+    const botao = mapa.querySelector<HTMLButtonElement>('[data-mapa-botao]');
+    botao?.addEventListener('click', () => {
+      const iframe = document.createElement('iframe');
+      iframe.src = mapa.dataset.src ?? '';
+      iframe.title = mapa.dataset.titulo ?? 'Mapa';
+      iframe.loading = 'lazy';
+      iframe.referrerPolicy = 'no-referrer-when-downgrade';
+      mapa.replaceChildren(iframe);
+      iframe.focus();
+    });
+  });
+</script>
+
+<style>
+  .mapa {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    width: 100%;
+    border: 1px solid var(--cor-linha);
+    border-radius: var(--raio-card);
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 50% 45%, rgb(170 37 242 / 0.18), transparent 60%),
+      repeating-linear-gradient(0deg, transparent 0 39px, rgb(234 234 234 / 0.05) 39px 40px),
+      repeating-linear-gradient(90deg, transparent 0 39px, rgb(234 234 234 / 0.05) 39px 40px),
+      var(--cor-preto);
+  }
+
+  .carregar {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--esp-xs);
+    width: 100%;
+    border: 0;
+    background: transparent;
+    font-weight: 500;
+    cursor: pointer;
+  }
+
+  .carregar :global(svg) {
+    color: var(--cor-lilas);
+  }
+
+  .carregar:hover span {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  noscript a {
+    position: absolute;
+    inset: auto 0 var(--esp-md);
+    text-align: center;
+  }
+
+  .mapa :global(iframe) {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+</style>

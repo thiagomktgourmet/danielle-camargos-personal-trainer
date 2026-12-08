@@ -1,0 +1,26 @@
+---
+import logoSvg from '../assets/logo/logo-horizontal.svg?raw';
+import { siteConfig } from '../config/siteConfig';
+
+interface Props {
+  class?: string;
+}
+
+const { class: classe } = Astro.props;
+// SVG de arquivo próprio (sem retângulo de fundo); recebe role/aria-label para leitores de tela.
+const svg = logoSvg.replace('<svg ', `<svg role="img" aria-label="${siteConfig.name}" focusable="false" `);
+---
+
+<span class:list={['logo', classe]} set:html={svg} />
+
+<style>
+  .logo {
+    display: block;
+    line-height: 0;
+  }
+
+  .logo :global(svg) {
+    width: 100%;
+    height: auto;
+  }
+</style>

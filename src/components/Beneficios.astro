@@ -1,0 +1,113 @@
+---
+import Icone from './Icone.astro';
+import type { NomeIcone } from './icones';
+
+export interface ItemBeneficio {
+  icone: NomeIcone;
+  texto: string;
+}
+
+interface Props {
+  itens?: ItemBeneficio[];
+  /** Rótulo acessível da lista (sem título visível). */
+  rotulo?: string;
+  variante?: 'hero' | 'secao';
+}
+
+const padrao: ItemBeneficio[] = [
+  { icone: 'halter', texto: 'Treino Personalizado' },
+  { icone: 'batimento', texto: 'Acompanhamento Contínuo' },
+  { icone: 'lotus', texto: 'Saúde e Bem‑estar' },
+];
+
+const { itens = padrao, rotulo = 'Diferenciais', variante = 'hero' } = Astro.props;
+---
+
+<ul class:list={['beneficios', `beneficios--${variante}`]} aria-label={rotulo}>
+  {
+    itens.map((item) => (
+      <li>
+        <Icone nome={item.icone} tamanho={40} traco={1.4} class="icone" />
+        <span>{item.texto}</span>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .beneficios {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 560px;
+  }
+
+  li {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding-inline: 8px;
+    text-align: center;
+    font-size: var(--fs-pequeno);
+    line-height: 1.35;
+  }
+
+  li + li {
+    border-left: 1px solid var(--cor-linha);
+  }
+
+  .icone {
+    color: var(--cor-roxo-marca);
+  }
+
+  .beneficios--hero li > span {
+    max-width: 9.5em;
+  }
+
+  .beneficios--secao {
+    max-width: none;
+    grid-template-columns: 1fr;
+    gap: var(--esp-md);
+  }
+
+  .beneficios--secao li {
+    flex-direction: row;
+    align-items: center;
+    text-align: left;
+    gap: var(--esp-sm);
+    padding: 0;
+    font-size: var(--fs-body);
+    border: 0;
+  }
+
+  .beneficios--secao .icone {
+    flex: none;
+  }
+
+  @media (min-width: 768px) {
+    li {
+      font-size: var(--fs-body);
+    }
+
+    .beneficios--secao {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+    }
+
+    .beneficios--secao li {
+      flex-direction: column;
+      align-items: flex-start;
+      padding-inline: var(--esp-md);
+    }
+
+    .beneficios--secao li:first-child {
+      padding-left: 0;
+    }
+
+    .beneficios--secao li + li {
+      border-left: 1px solid var(--cor-linha);
+    }
+  }
+</style>

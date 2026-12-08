@@ -1,0 +1,56 @@
+---
+const itens = ['Força', 'Disposição', 'Resultados'];
+---
+
+<p class="faixa">
+  {
+    itens.map((item, i) => (
+      <>
+        {i > 0 && <span class="barra" aria-hidden="true" />}
+        <span class="item">
+          <span class="mais" aria-hidden="true">+</span>
+          <span class="sr-only">mais </span>
+          {item}
+        </span>
+      </>
+    ))
+  }
+</p>
+
+<style>
+  .faixa {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--esp-sm) var(--esp-md);
+    font-size: var(--fs-tagline);
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  .mais {
+    color: var(--cor-roxo-marca);
+    font-size: 1.3em;
+    font-weight: 600;
+    line-height: 1;
+    margin-right: 6px;
+  }
+
+  .barra {
+    display: block;
+    width: 2px;
+    height: 1.6em;
+    background: var(--cor-roxo-marca);
+    transform: skewX(-30deg);
+  }
+
+  @media (min-width: 1024px) {
+    .faixa {
+      gap: var(--esp-lg);
+    }
+
+    .barra {
+      height: 2.2em;
+    }
+  }
+</style>

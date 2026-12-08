@@ -1,0 +1,54 @@
+---
+import Icone from './Icone.astro';
+
+interface Props {
+  href: string;
+  texto: string;
+  externo?: boolean;
+  class?: string;
+}
+
+const { href, texto, externo = false, class: classe } = Astro.props;
+---
+
+<a
+  class:list={['botao-outline', classe]}
+  href={href}
+  target={externo ? '_blank' : undefined}
+  rel={externo ? 'noopener' : undefined}
+>
+  {texto}
+  <Icone nome="seta" tamanho={18} traco={1.75} class="seta" />
+  {externo && <span class="sr-only"> (abre o WhatsApp em nova aba)</span>}
+</a>
+
+<style>
+  .botao-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 44px;
+    padding: 0 28px;
+    border: 1.5px solid var(--cor-roxo-marca);
+    border-radius: var(--raio-pill);
+    color: var(--cor-branco);
+    font-size: var(--fs-nav);
+    line-height: 1;
+    text-decoration: none;
+    transition: background-color var(--transicao);
+  }
+
+  .botao-outline :global(.seta) {
+    color: var(--cor-lilas);
+    transition: color var(--transicao);
+  }
+
+  .botao-outline:hover {
+    background: var(--cor-roxo-marca);
+  }
+
+  .botao-outline:hover :global(.seta) {
+    color: var(--cor-branco);
+  }
+</style>

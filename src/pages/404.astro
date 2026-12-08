@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BotaoWhatsApp from '../components/BotaoWhatsApp.astro';
+import Monograma from '../components/Monograma.astro';
+import { servicos, urlPara } from '../lib/matriz';
+---
+
+<BaseLayout
+  title="Página não encontrada | Danielle Camargos"
+  description="A página que você procurou não existe ou mudou de endereço. Veja os serviços de personal trainer em Brasília ou fale com a Danielle."
+  noindex
+>
+  <section class="secao nao-encontrada" aria-labelledby="titulo-404">
+    <Monograma class="dc" />
+    <div class="container">
+      <span class="eyebrow">Erro 404</span>
+      <h1 id="titulo-404" class="headline titulo">Essa página saiu do <span class="destaque">treino.</span></h1>
+      <p class="texto-lg abertura">O endereço não existe ou mudou. Volte para o início, escolha um serviço abaixo ou fale direto com a Danielle.</p>
+      <div class="acoes">
+        <BotaoWhatsApp texto="Falar no WhatsApp" />
+        <a class="link-texto voltar" href="/">Voltar para o início</a>
+      </div>
+      <h2 class="subtitulo">Serviços</h2>
+      <ul class="lista">
+        {servicos().map((s) => <li><a href={urlPara(s.slug)}>{s.label}</a></li>)}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .nao-encontrada {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .nao-encontrada :global(.dc) {
+    position: absolute;
+    z-index: -1;
+    width: 520px;
+    right: -160px;
+    top: 40px;
+    opacity: 0.35;
+  }
+
+  .titulo {
+    margin-top: var(--esp-sm);
+    font-size: var(--fs-display);
+  }
+
+  .acoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--esp-md) var(--esp-lg);
+    margin-top: var(--esp-lg);
+  }
+
+  .voltar {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .subtitulo {
+    margin-top: var(--esp-xl);
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+
+  .lista {
+    list-style: none;
+    padding: 0;
+    margin-top: var(--esp-sm);
+    display: grid;
+    gap: 0 var(--esp-lg);
+  }
+
+  .lista a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--cor-cinza-claro);
+  }
+
+  .lista a:hover {
+    color: var(--cor-lilas);
+  }
+
+  @media (min-width: 768px) {
+    .lista {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

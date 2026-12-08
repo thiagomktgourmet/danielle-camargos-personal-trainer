@@ -1,0 +1,59 @@
+---
+import Icone from './Icone.astro';
+import type { InfoServico } from '../config/servicos';
+
+interface Props {
+  info: InfoServico;
+}
+
+const { info } = Astro.props;
+---
+
+{
+  info.aviso && (
+    <div class="container">
+      {info.avisoTipo === 'destaque' ? (
+        <aside class="aviso aviso--destaque" aria-label="Aviso importante">
+          <Icone nome="aviso" tamanho={28} />
+          <p>
+            <strong>Importante:</strong> {info.aviso}
+          </p>
+        </aside>
+      ) : (
+        <p class="aviso aviso--discreto">{info.aviso}</p>
+      )}
+    </div>
+  )
+}
+
+<style>
+  .aviso--destaque {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--esp-sm);
+    margin-block: var(--esp-lg) 0;
+    padding: var(--esp-md);
+    border: 1.5px solid var(--cor-roxo-marca);
+    border-radius: var(--raio-card);
+    background: rgb(170 37 242 / 0.08);
+    font-size: var(--fs-body-lg);
+    line-height: 1.45;
+  }
+
+  .aviso--destaque :global(svg) {
+    flex: none;
+    color: var(--cor-lilas);
+    margin-top: 2px;
+  }
+
+  strong {
+    font-weight: 600;
+    color: var(--cor-lilas);
+  }
+
+  .aviso--discreto {
+    margin-top: var(--esp-md);
+    color: var(--cor-cinza-claro);
+    font-size: var(--fs-pequeno);
+  }
+</style>

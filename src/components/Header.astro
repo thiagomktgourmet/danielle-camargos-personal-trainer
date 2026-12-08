@@ -1,0 +1,203 @@
+---
+import { siteConfig } from '../config/siteConfig';
+import Logo from './Logo.astro';
+import Icone from './Icone.astro';
+import BotaoWhatsApp from './BotaoWhatsApp.astro';
+
+interface Props {
+  sobreposto?: boolean;
+}
+
+const { sobreposto = false } = Astro.props;
+
+const links = [
+  { href: '/#servicos', texto: 'Serviços' },
+  { href: '/#areas', texto: 'Áreas atendidas' },
+  { href: '/#sobre', texto: 'Sobre' },
+  { href: '/#perguntas', texto: 'Dúvidas' },
+];
+---
+
+<header class:list={['topo', { 'topo--sobreposto': sobreposto }]}>
+  <div class="container barra">
+    <a class="marca" href="/" aria-label={`${siteConfig.name} — página inicial`}>
+      <Logo />
+    </a>
+
+    <button class="abrir" type="button" aria-expanded="false" aria-controls="menu-principal" data-menu-botao>
+      <Icone nome="menu" tamanho={26} class="icone-abrir" />
+      <Icone nome="fechar" tamanho={26} class="icone-fechar" />
+      <span class="sr-only">Menu</span>
+    </button>
+
+    <nav id="menu-principal" class="menu" aria-label="Principal" data-menu>
+      <ul class="links">
+        {
+          links.map((l) => (
+            <li>
+              <a href={l.href}>{l.texto}</a>
+            </li>
+          ))
+        }
+        <li>
+          <a class="telefone" href={`tel:${siteConfig.telefone.e164}`}>
+            <Icone nome="telefone" tamanho={16} />
+            {siteConfig.telefone.display}
+          </a>
+        </li>
+      </ul>
+      <BotaoWhatsApp variante="outline" texto="Contato" class="contato" />
+    </nav>
+  </div>
+</header>
+
+<script>
+  const botao = document.querySelector<HTMLButtonElement>('[data-menu-botao]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+  if (botao && menu) {
+    const fechar = () => {
+      botao.setAttribute('aria-expanded', 'false');
+      menu.removeAttribute('data-aberto');
+    };
+    botao.addEventListener('click', () => {
+      const aberto = botao.getAttribute('aria-expanded') === 'true';
+      botao.setAttribute('aria-expanded', String(!aberto));
+      if (aberto) menu.removeAttribute('data-aberto');
+      else menu.setAttribute('data-aberto', '');
+    });
+    menu.addEventListener('click', (e) => {
+      if (e.target instanceof Element && e.target.closest('a')) fechar();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && botao.getAttribute('aria-expanded') === 'true') {
+        fechar();
+        botao.focus();
+      }
+    });
+  }
+</script>
+
+<style>
+  .topo {
+    position: relative;
+    z-index: 20;
+  }
+
+  .topo--sobreposto {
+    position: absolute;
+    inset: 0 0 auto 0;
+  }
+
+  .barra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--esp-md);
+    padding-block: var(--esp-md);
+  }
+
+  .marca {
+    display: block;
+    width: 168px;
+    flex: none;
+    padding-block: 6px;
+  }
+
+  .abrir {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin-right: -10px;
+    border: 0;
+    border-radius: var(--raio-pill);
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .abrir :global(.icone-fechar),
+  .abrir[aria-expanded='true'] :global(.icone-abrir) {
+    display: none;
+  }
+
+  .abrir[aria-expanded='true'] :global(.icone-fechar) {
+    display: block;
+  }
+
+  .menu {
+    display: none;
+    position: absolute;
+    inset: 100% 0 auto 0;
+    padding: var(--esp-md) var(--page-x) var(--esp-lg);
+    background: var(--cor-preto);
+    border-bottom: 1px solid var(--cor-linha);
+  }
+
+  .menu[data-aberto] {
+    display: block;
+  }
+
+  .links {
+    list-style: none;
+    padding: 0;
+    margin-bottom: var(--esp-md);
+  }
+
+  .links a {
+    display: flex;
+    align-items: center;
+    gap: var(--esp-xs);
+    min-height: 48px;
+    font-size: var(--fs-nav);
+    text-decoration: none;
+    border-bottom: 1px solid var(--cor-linha);
+  }
+
+  .links a:hover {
+    color: var(--cor-lilas);
+  }
+
+  .telefone :global(svg) {
+    color: var(--cor-lilas);
+  }
+
+  @media (min-width: 1100px) {
+    .marca {
+      width: 248px;
+    }
+
+    .abrir {
+      display: none;
+    }
+
+    .menu,
+    .menu[data-aberto] {
+      display: flex;
+      align-items: center;
+      gap: var(--esp-lg);
+      position: static;
+      padding: 0;
+      background: none;
+      border: 0;
+    }
+
+    .links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      margin: 0;
+    }
+
+    .links a {
+      min-height: 44px;
+      border: 0;
+      text-underline-offset: 6px;
+    }
+
+    .links a:hover {
+      color: var(--cor-branco);
+      text-decoration: underline;
+      text-decoration-color: var(--cor-roxo-marca);
+    }
+  }
+</style>

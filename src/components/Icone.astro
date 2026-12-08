@@ -1,0 +1,27 @@
+---
+import { icones, type NomeIcone } from './icones';
+
+interface Props {
+  nome: NomeIcone;
+  tamanho?: number;
+  traco?: number;
+  class?: string;
+}
+
+const { nome, tamanho = 24, traco = 1.5, class: classe } = Astro.props;
+---
+
+<svg
+  class={classe}
+  width={tamanho}
+  height={tamanho}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width={traco}
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+  set:html={icones[nome]}
+/>

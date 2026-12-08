@@ -1,0 +1,101 @@
+---
+import type { FaqItem } from '../lib/content';
+
+interface Props {
+  itens: FaqItem[];
+  titulo?: string;
+  id?: string;
+}
+
+const { itens, titulo = 'Perguntas frequentes', id = 'perguntas' } = Astro.props;
+---
+
+<section class="secao" id={id} aria-labelledby={`${id}-titulo`}>
+  <div class="container">
+    <h2 id={`${id}-titulo`} class="headline">{titulo}</h2>
+    <div class="lista">
+      {
+        itens.map((f) => (
+          <details>
+            <summary>
+              <h3>{f.pergunta}</h3>
+              <span class="sinal" aria-hidden="true" />
+            </summary>
+            <p>{f.resposta}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .lista {
+    margin-top: var(--esp-lg);
+    max-width: 860px;
+    border-top: 1px solid var(--cor-linha);
+  }
+
+  details {
+    border-bottom: 1px solid var(--cor-linha);
+  }
+
+  summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--esp-md);
+    min-height: 56px;
+    padding-block: var(--esp-md);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  h3 {
+    font-size: 1.0625rem;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+
+  .sinal {
+    position: relative;
+    flex: none;
+    width: 20px;
+    height: 20px;
+  }
+
+  .sinal::before,
+  .sinal::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 9px;
+    width: 20px;
+    height: 2px;
+    background: var(--cor-lilas);
+    transition: transform var(--transicao);
+  }
+
+  .sinal::after {
+    transform: rotate(90deg);
+  }
+
+  details[open] .sinal::after {
+    transform: rotate(0deg);
+  }
+
+  summary:hover h3 {
+    color: var(--cor-lilas);
+  }
+
+  details p {
+    max-width: 65ch;
+    padding-bottom: var(--esp-md);
+    color: var(--cor-cinza-claro);
+    line-height: 1.6;
+  }
+</style>
