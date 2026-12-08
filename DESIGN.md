@@ -112,7 +112,7 @@ A composição é editorial e assimétrica: texto à esquerda, a Danielle grande
 
 **Key Characteristics:**
 - Fundo escuro em toda a página; contraste alto.
-- Fotos sempre em preto e branco com o roxo preservado (cor seletiva).
+- Fotos em preto e branco com o roxo preservado (cor seletiva). **Exceção aprovada (2026-12-08):** a foto do hero da home é `Retrato fitness com neon roxo.png`, colorida, com luz neon roxa — usada como está.
 - Monograma "DC" como elemento gráfico gigante, não só como logo.
 - Títulos em Poppins itálico, com uma palavra-chave em degradê roxo.
 - Botões em pílula; o principal tem círculo escuro com seta e brilho roxo.
@@ -212,13 +212,13 @@ O site é plano; a profundidade vem da **foto e da luz**, não de sombras em cai
 - Ícone de traço fino em roxo (~40px), sem preenchimento: halter, linha de batimento, flor de lótus. Legenda branca em Body, centralizada. Separadores verticais em cinza claro a ~20%.
 
 ### Foto principal (assinatura)
-- Danielle recortada, em preto e branco com alto contraste; **apenas a roupa permanece roxa**. Fundo de academia desfocado e escurecido. Monograma "DC" roxo gigante atrás, entre o fundo e a pessoa.
+- Hero da home: `Retrato fitness com neon roxo.png`, **colorida** (decisão do dono), com a academia escura, luz neon roxa e o monograma "DC" roxo já na foto. Demais fotos: preto e branco com alto contraste, **apenas a roupa permanece roxa**.
 
 ## Do's and Don'ts
 
 ### Do:
 - **Do** usar o fundo preto (`preto`) em toda a página e o roxo como única cor de destaque.
-- **Do** tratar toda foto em preto e branco, mantendo só os elementos roxos coloridos.
+- **Do** tratar as fotos em preto e branco, mantendo só os elementos roxos coloridos (exceção: a foto colorida do hero da home).
 - **Do** usar o monograma "DC" como elemento gráfico grande atrás de fotos importantes.
 - **Do** escrever títulos em Poppins itálico, com no máximo uma palavra em degradê roxo → lilás.
 - **Do** usar lilás para textos pequenos em roxo sobre o fundo escuro.
@@ -226,7 +226,7 @@ O site é plano; a profundidade vem da **foto e da luz**, não de sombras em cai
 ### Don't:
 - **Don't** usar outras cores de destaque além do roxo da marca e do lilás.
 - **Don't** usar o roxo antigo da paleta (#7026D9); o roxo do site é o do logo.
-- **Don't** usar fotos coloridas sem o tratamento preto e branco + roxo.
+- **Don't** usar outras fotos coloridas sem o tratamento preto e branco + roxo (a única colorida aprovada é a do hero da home).
 - **Don't** usar outra fonte além da Poppins.
 - **Don't** aplicar sombra ou brilho em nada além do botão principal.
 - **Don't** usar o logo com o retângulo preto embutido dos arquivos `horizontal 5` / `vertical 1`.
