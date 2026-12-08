@@ -1,0 +1,26 @@
+{
+  "title": "Projeto Fitness no Noroeste com Personal Trainer",
+  "description": "Projeto fitness no Noroeste para quem quer encarar trilhas longas, da Água Mineral à Chapada. Personal a domicílio. Agende pelo WhatsApp.",
+  "h1": "Projeto fitness no Noroeste para encarar trilhas mais longas",
+  "hero_subtitle": "Tem vontade de fazer trilhas maiores, mas cansa na primeira subida? Um projeto com etapas para chegar ao seu primeiro trekking longo.",
+  "destaques": [
+    "Meta definida: uma trilha específica numa data combinada",
+    "Treinos de subida, descida e equilíbrio com progressão",
+    "Caminhadas no Parque Burle Marx como preparação"
+  ],
+  "sobre_texto": "Morar no Noroeste é ter a natureza por perto. O Parque Nacional de Brasília, a Água Mineral, fica ao lado do bairro, e o Parque Burle Marx faz parte do caminho de quem caminha por ali. Não é raro que essa proximidade desperte vontade de trilhas maiores, como as da Chapada dos Veadeiros. Só que trilha longa cobra pernas fortes, joelhos estáveis e fôlego para subidas. O projeto fitness com a Danielle Camargos parte de uma trilha escolhida e de uma data. O plano é montado para que você chegue lá preparado, e não apenas animado.\n\nO projeto combina três frentes. Em casa ou na academia do condomínio, o trabalho é de força: pernas, glúteos, tronco e tornozelos, com atenção especial às descidas, que costumam doer mais do que as subidas. Ao ar livre, as caminhadas começam no Parque Burle Marx e aumentam de duração com o tempo. Com a evolução, entram treinos com mochila leve e terrenos irregulares. Em cada etapa, você e a Danielle avaliam como o corpo respondeu. Perto da data, o volume diminui. O objetivo é concluir a trilha com segurança e ainda ter disposição para curtir o lugar.",
+  "faq": [
+    {
+      "pergunta": "Quanto custa o projeto fitness para trilha no Noroeste?",
+      "resposta": "O valor varia com a duração do projeto, a frequência das aulas e o nível de exigência da trilha escolhida. Uma caminhada de um dia pede uma preparação diferente de uma travessia de vários dias. A Danielle propõe o formato depois da avaliação. Mande uma mensagem pelo WhatsApp e conte qual trilha você tem em mente."
+    },
+    {
+      "pergunta": "Preciso treinar com mochila?",
+      "resposta": "Se a trilha exigir mochila, sim, mas aos poucos. A carga começa leve e aumenta conforme as costas e as pernas se adaptam. Treinar com a mochila que você vai usar também ajuda a ajustar alças e evitar pontos de atrito. A Danielle inclui essa etapa no projeto, depois que a base de força estiver construída."
+    },
+    {
+      "pergunta": "Por que a descida da trilha dói mais do que a subida?",
+      "resposta": "Na descida, os músculos da coxa trabalham freando o corpo, e esse tipo de esforço costuma gerar mais dor muscular nos dias seguintes. Os joelhos também recebem mais carga. Por isso o projeto inclui exercícios que treinam essa frenagem de forma controlada, como descidas lentas de degrau, antes de você enfrentar trilhas íngremes."
+    }
+  ]
+}
