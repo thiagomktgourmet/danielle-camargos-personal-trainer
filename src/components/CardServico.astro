@@ -37,12 +37,13 @@ const info = infoServico(servico.slug);
     border-color: var(--cor-roxo-marca);
   }
 
-  .icone {
+  .card :global(.icone) {
+    flex: none;
     color: var(--cor-lilas);
   }
 
   h3 {
-    font-size: 1.125rem;
+    font-size: var(--fs-titulo-item);
     font-weight: 600;
     line-height: 1.25;
   }
@@ -65,20 +66,20 @@ const info = infoServico(servico.slug);
 
   .card:has(a:focus-visible) {
     outline: 2px solid var(--cor-lilas);
-    outline-offset: 3px;
+    outline-offset: var(--esp-2xs);
   }
 
   p {
     flex: 1;
     color: var(--cor-cinza-claro);
-    font-size: 0.9375rem;
+    font-size: var(--fs-pequeno);
     line-height: 1.55;
   }
 
   .mais {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
+    gap: var(--esp-xs);
     color: var(--cor-lilas);
     font-size: var(--fs-pequeno);
     font-weight: 500;

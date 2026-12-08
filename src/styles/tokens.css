@@ -10,6 +10,8 @@
   --cor-linha: rgb(234 234 234 / 0.2);
   --cor-superficie: rgb(255 255 255 / 0.04);
   --cor-sombra-foto: rgb(20 20 20 / 0.92);
+  /* Borda de campo: cinza-claro a 50% sobre o preto = 4,6:1 (WCAG 1.4.11 pede 3:1). */
+  --cor-borda-campo: rgb(234 234 234 / 0.5);
   --degrade-destaque: linear-gradient(90deg, var(--cor-roxo-marca) 0%, var(--cor-lilas) 100%);
 
   /* Tipografia */
@@ -22,9 +24,13 @@
   --fs-button: 1rem;         /* 16px → 18px */
   --fs-nav: 0.9375rem;
   --fs-tagline: 1.125rem;    /* 18px → 24px */
-  --fs-pequeno: 0.875rem;
+  --fs-pequeno: 0.9375rem;   /* 15px — único tamanho pequeno presente nas duas escalas */
+  --fs-titulo-item: 1.125rem; /* 18px → 20px: títulos de card, etapa, FAQ (H3) */
+  /* H1 dos heróis internos: fluido só entre pares da escala (28↔40 no celular, 40↔64 no desktop). */
+  --fs-display-compacta: clamp(1.75rem, 0.93rem + 4.57vw, 2.5rem);
 
   /* Espaços */
+  --esp-2xs: 4px;
   --esp-xs: 8px;
   --esp-sm: 16px;
   --esp-md: 24px;
@@ -38,6 +44,7 @@
   --raio-pill: 999px;
   --raio-circulo: 50%;
   --raio-card: 16px;
+  --raio-campo: 12px;
 
   /* Brilho (único: botão primário) */
   --brilho-roxo: 0 0 32px rgb(170 37 242 / 0.45);
@@ -55,6 +62,8 @@
     --fs-body-lg: 1.25rem;
     --fs-button: 1.125rem;
     --fs-tagline: 1.5rem;
+    --fs-titulo-item: 1.25rem;
+    --fs-display-compacta: clamp(2.5rem, 0.5rem + 3.125vw, 4rem);
     --page-x: 80px;
   }
 }
