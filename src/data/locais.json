@@ -1,0 +1,1055 @@
+[
+  {
+    "servico": "personal-trainer-presencial",
+    "servicoLabel": "Personal Trainer Presencial",
+    "cidade": "brasilia",
+    "cidadeLabel": "Brasília",
+    "emLocal": "em Brasília",
+    "estado": "DF",
+    "principal": true
+  },
+  {
+    "servico": "personal-trainer-presencial",
+    "servicoLabel": "Personal Trainer Presencial",
+    "cidade": "asa-sul",
+    "cidadeLabel": "Asa Sul",
+    "emLocal": "na Asa Sul",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-presencial",
+    "servicoLabel": "Personal Trainer Presencial",
+    "cidade": "asa-norte",
+    "cidadeLabel": "Asa Norte",
+    "emLocal": "na Asa Norte",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-presencial",
+    "servicoLabel": "Personal Trainer Presencial",
+    "cidade": "sudoeste",
+    "cidadeLabel": "Sudoeste",
+    "emLocal": "no Sudoeste",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-presencial",
+    "servicoLabel": "Personal Trainer Presencial",
+    "cidade": "noroeste",
+    "cidadeLabel": "Noroeste",
+    "emLocal": "no Noroeste",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-presencial",
+    "servicoLabel": "Personal Trainer Presencial",
+    "cidade": "lago-sul",
+    "cidadeLabel": "Lago Sul",
+    "emLocal": "no Lago Sul",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-presencial",
+    "servicoLabel": "Personal Trainer Presencial",
+    "cidade": "lago-norte",
+    "cidadeLabel": "Lago Norte",
+    "emLocal": "no Lago Norte",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-presencial",
+    "servicoLabel": "Personal Trainer Presencial",
+    "cidade": "guara",
+    "cidadeLabel": "Guará",
+    "emLocal": "no Guará",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-presencial",
+    "servicoLabel": "Personal Trainer Presencial",
+    "cidade": "aguas-claras",
+    "cidadeLabel": "Águas Claras",
+    "emLocal": "em Águas Claras",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-mulheres",
+    "servicoLabel": "Personal Trainer para Mulheres",
+    "cidade": "brasilia",
+    "cidadeLabel": "Brasília",
+    "emLocal": "em Brasília",
+    "estado": "DF",
+    "principal": true
+  },
+  {
+    "servico": "personal-trainer-para-mulheres",
+    "servicoLabel": "Personal Trainer para Mulheres",
+    "cidade": "asa-sul",
+    "cidadeLabel": "Asa Sul",
+    "emLocal": "na Asa Sul",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-mulheres",
+    "servicoLabel": "Personal Trainer para Mulheres",
+    "cidade": "asa-norte",
+    "cidadeLabel": "Asa Norte",
+    "emLocal": "na Asa Norte",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-mulheres",
+    "servicoLabel": "Personal Trainer para Mulheres",
+    "cidade": "sudoeste",
+    "cidadeLabel": "Sudoeste",
+    "emLocal": "no Sudoeste",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-mulheres",
+    "servicoLabel": "Personal Trainer para Mulheres",
+    "cidade": "noroeste",
+    "cidadeLabel": "Noroeste",
+    "emLocal": "no Noroeste",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-mulheres",
+    "servicoLabel": "Personal Trainer para Mulheres",
+    "cidade": "lago-sul",
+    "cidadeLabel": "Lago Sul",
+    "emLocal": "no Lago Sul",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-mulheres",
+    "servicoLabel": "Personal Trainer para Mulheres",
+    "cidade": "lago-norte",
+    "cidadeLabel": "Lago Norte",
+    "emLocal": "no Lago Norte",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-mulheres",
+    "servicoLabel": "Personal Trainer para Mulheres",
+    "cidade": "guara",
+    "cidadeLabel": "Guará",
+    "emLocal": "no Guará",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-mulheres",
+    "servicoLabel": "Personal Trainer para Mulheres",
+    "cidade": "aguas-claras",
+    "cidadeLabel": "Águas Claras",
+    "emLocal": "em Águas Claras",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-homens",
+    "servicoLabel": "Personal Trainer para Homens",
+    "cidade": "brasilia",
+    "cidadeLabel": "Brasília",
+    "emLocal": "em Brasília",
+    "estado": "DF",
+    "principal": true
+  },
+  {
+    "servico": "personal-trainer-para-homens",
+    "servicoLabel": "Personal Trainer para Homens",
+    "cidade": "asa-sul",
+    "cidadeLabel": "Asa Sul",
+    "emLocal": "na Asa Sul",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-homens",
+    "servicoLabel": "Personal Trainer para Homens",
+    "cidade": "asa-norte",
+    "cidadeLabel": "Asa Norte",
+    "emLocal": "na Asa Norte",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-homens",
+    "servicoLabel": "Personal Trainer para Homens",
+    "cidade": "sudoeste",
+    "cidadeLabel": "Sudoeste",
+    "emLocal": "no Sudoeste",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-homens",
+    "servicoLabel": "Personal Trainer para Homens",
+    "cidade": "noroeste",
+    "cidadeLabel": "Noroeste",
+    "emLocal": "no Noroeste",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-homens",
+    "servicoLabel": "Personal Trainer para Homens",
+    "cidade": "lago-sul",
+    "cidadeLabel": "Lago Sul",
+    "emLocal": "no Lago Sul",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-homens",
+    "servicoLabel": "Personal Trainer para Homens",
+    "cidade": "lago-norte",
+    "cidadeLabel": "Lago Norte",
+    "emLocal": "no Lago Norte",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-homens",
+    "servicoLabel": "Personal Trainer para Homens",
+    "cidade": "guara",
+    "cidadeLabel": "Guará",
+    "emLocal": "no Guará",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-homens",
+    "servicoLabel": "Personal Trainer para Homens",
+    "cidade": "aguas-claras",
+    "cidadeLabel": "Águas Claras",
+    "emLocal": "em Águas Claras",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-hipertrofia",
+    "servicoLabel": "Personal Trainer para Hipertrofia",
+    "cidade": "brasilia",
+    "cidadeLabel": "Brasília",
+    "emLocal": "em Brasília",
+    "estado": "DF",
+    "principal": true
+  },
+  {
+    "servico": "personal-trainer-para-hipertrofia",
+    "servicoLabel": "Personal Trainer para Hipertrofia",
+    "cidade": "asa-sul",
+    "cidadeLabel": "Asa Sul",
+    "emLocal": "na Asa Sul",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-hipertrofia",
+    "servicoLabel": "Personal Trainer para Hipertrofia",
+    "cidade": "asa-norte",
+    "cidadeLabel": "Asa Norte",
+    "emLocal": "na Asa Norte",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-hipertrofia",
+    "servicoLabel": "Personal Trainer para Hipertrofia",
+    "cidade": "sudoeste",
+    "cidadeLabel": "Sudoeste",
+    "emLocal": "no Sudoeste",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-hipertrofia",
+    "servicoLabel": "Personal Trainer para Hipertrofia",
+    "cidade": "noroeste",
+    "cidadeLabel": "Noroeste",
+    "emLocal": "no Noroeste",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-hipertrofia",
+    "servicoLabel": "Personal Trainer para Hipertrofia",
+    "cidade": "lago-sul",
+    "cidadeLabel": "Lago Sul",
+    "emLocal": "no Lago Sul",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-hipertrofia",
+    "servicoLabel": "Personal Trainer para Hipertrofia",
+    "cidade": "lago-norte",
+    "cidadeLabel": "Lago Norte",
+    "emLocal": "no Lago Norte",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-hipertrofia",
+    "servicoLabel": "Personal Trainer para Hipertrofia",
+    "cidade": "guara",
+    "cidadeLabel": "Guará",
+    "emLocal": "no Guará",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-hipertrofia",
+    "servicoLabel": "Personal Trainer para Hipertrofia",
+    "cidade": "aguas-claras",
+    "cidadeLabel": "Águas Claras",
+    "emLocal": "em Águas Claras",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-gestantes",
+    "servicoLabel": "Personal Trainer para Gestantes",
+    "cidade": "brasilia",
+    "cidadeLabel": "Brasília",
+    "emLocal": "em Brasília",
+    "estado": "DF",
+    "principal": true
+  },
+  {
+    "servico": "personal-trainer-para-gestantes",
+    "servicoLabel": "Personal Trainer para Gestantes",
+    "cidade": "asa-sul",
+    "cidadeLabel": "Asa Sul",
+    "emLocal": "na Asa Sul",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-gestantes",
+    "servicoLabel": "Personal Trainer para Gestantes",
+    "cidade": "asa-norte",
+    "cidadeLabel": "Asa Norte",
+    "emLocal": "na Asa Norte",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-gestantes",
+    "servicoLabel": "Personal Trainer para Gestantes",
+    "cidade": "sudoeste",
+    "cidadeLabel": "Sudoeste",
+    "emLocal": "no Sudoeste",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-gestantes",
+    "servicoLabel": "Personal Trainer para Gestantes",
+    "cidade": "noroeste",
+    "cidadeLabel": "Noroeste",
+    "emLocal": "no Noroeste",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-gestantes",
+    "servicoLabel": "Personal Trainer para Gestantes",
+    "cidade": "lago-sul",
+    "cidadeLabel": "Lago Sul",
+    "emLocal": "no Lago Sul",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-gestantes",
+    "servicoLabel": "Personal Trainer para Gestantes",
+    "cidade": "lago-norte",
+    "cidadeLabel": "Lago Norte",
+    "emLocal": "no Lago Norte",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-gestantes",
+    "servicoLabel": "Personal Trainer para Gestantes",
+    "cidade": "guara",
+    "cidadeLabel": "Guará",
+    "emLocal": "no Guará",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-gestantes",
+    "servicoLabel": "Personal Trainer para Gestantes",
+    "cidade": "aguas-claras",
+    "cidadeLabel": "Águas Claras",
+    "emLocal": "em Águas Claras",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-obesos",
+    "servicoLabel": "Personal Trainer para Obesos",
+    "cidade": "brasilia",
+    "cidadeLabel": "Brasília",
+    "emLocal": "em Brasília",
+    "estado": "DF",
+    "principal": true
+  },
+  {
+    "servico": "personal-trainer-para-obesos",
+    "servicoLabel": "Personal Trainer para Obesos",
+    "cidade": "asa-sul",
+    "cidadeLabel": "Asa Sul",
+    "emLocal": "na Asa Sul",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-obesos",
+    "servicoLabel": "Personal Trainer para Obesos",
+    "cidade": "asa-norte",
+    "cidadeLabel": "Asa Norte",
+    "emLocal": "na Asa Norte",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-obesos",
+    "servicoLabel": "Personal Trainer para Obesos",
+    "cidade": "sudoeste",
+    "cidadeLabel": "Sudoeste",
+    "emLocal": "no Sudoeste",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-obesos",
+    "servicoLabel": "Personal Trainer para Obesos",
+    "cidade": "noroeste",
+    "cidadeLabel": "Noroeste",
+    "emLocal": "no Noroeste",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-obesos",
+    "servicoLabel": "Personal Trainer para Obesos",
+    "cidade": "lago-sul",
+    "cidadeLabel": "Lago Sul",
+    "emLocal": "no Lago Sul",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-obesos",
+    "servicoLabel": "Personal Trainer para Obesos",
+    "cidade": "lago-norte",
+    "cidadeLabel": "Lago Norte",
+    "emLocal": "no Lago Norte",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-obesos",
+    "servicoLabel": "Personal Trainer para Obesos",
+    "cidade": "guara",
+    "cidadeLabel": "Guará",
+    "emLocal": "no Guará",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-obesos",
+    "servicoLabel": "Personal Trainer para Obesos",
+    "cidade": "aguas-claras",
+    "cidadeLabel": "Águas Claras",
+    "emLocal": "em Águas Claras",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-montar-treino",
+    "servicoLabel": "Personal Trainer para Montar Treino",
+    "cidade": "brasilia",
+    "cidadeLabel": "Brasília",
+    "emLocal": "em Brasília",
+    "estado": "DF",
+    "principal": true
+  },
+  {
+    "servico": "personal-trainer-para-montar-treino",
+    "servicoLabel": "Personal Trainer para Montar Treino",
+    "cidade": "asa-sul",
+    "cidadeLabel": "Asa Sul",
+    "emLocal": "na Asa Sul",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-montar-treino",
+    "servicoLabel": "Personal Trainer para Montar Treino",
+    "cidade": "asa-norte",
+    "cidadeLabel": "Asa Norte",
+    "emLocal": "na Asa Norte",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-montar-treino",
+    "servicoLabel": "Personal Trainer para Montar Treino",
+    "cidade": "sudoeste",
+    "cidadeLabel": "Sudoeste",
+    "emLocal": "no Sudoeste",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-montar-treino",
+    "servicoLabel": "Personal Trainer para Montar Treino",
+    "cidade": "noroeste",
+    "cidadeLabel": "Noroeste",
+    "emLocal": "no Noroeste",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-montar-treino",
+    "servicoLabel": "Personal Trainer para Montar Treino",
+    "cidade": "lago-sul",
+    "cidadeLabel": "Lago Sul",
+    "emLocal": "no Lago Sul",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-montar-treino",
+    "servicoLabel": "Personal Trainer para Montar Treino",
+    "cidade": "lago-norte",
+    "cidadeLabel": "Lago Norte",
+    "emLocal": "no Lago Norte",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-montar-treino",
+    "servicoLabel": "Personal Trainer para Montar Treino",
+    "cidade": "guara",
+    "cidadeLabel": "Guará",
+    "emLocal": "no Guará",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-montar-treino",
+    "servicoLabel": "Personal Trainer para Montar Treino",
+    "cidade": "aguas-claras",
+    "cidadeLabel": "Águas Claras",
+    "emLocal": "em Águas Claras",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-mulher",
+    "servicoLabel": "Personal Trainer Mulher",
+    "cidade": "brasilia",
+    "cidadeLabel": "Brasília",
+    "emLocal": "em Brasília",
+    "estado": "DF",
+    "principal": true
+  },
+  {
+    "servico": "personal-trainer-mulher",
+    "servicoLabel": "Personal Trainer Mulher",
+    "cidade": "asa-sul",
+    "cidadeLabel": "Asa Sul",
+    "emLocal": "na Asa Sul",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-mulher",
+    "servicoLabel": "Personal Trainer Mulher",
+    "cidade": "asa-norte",
+    "cidadeLabel": "Asa Norte",
+    "emLocal": "na Asa Norte",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-mulher",
+    "servicoLabel": "Personal Trainer Mulher",
+    "cidade": "sudoeste",
+    "cidadeLabel": "Sudoeste",
+    "emLocal": "no Sudoeste",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-mulher",
+    "servicoLabel": "Personal Trainer Mulher",
+    "cidade": "noroeste",
+    "cidadeLabel": "Noroeste",
+    "emLocal": "no Noroeste",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-mulher",
+    "servicoLabel": "Personal Trainer Mulher",
+    "cidade": "lago-sul",
+    "cidadeLabel": "Lago Sul",
+    "emLocal": "no Lago Sul",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-mulher",
+    "servicoLabel": "Personal Trainer Mulher",
+    "cidade": "lago-norte",
+    "cidadeLabel": "Lago Norte",
+    "emLocal": "no Lago Norte",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-mulher",
+    "servicoLabel": "Personal Trainer Mulher",
+    "cidade": "guara",
+    "cidadeLabel": "Guará",
+    "emLocal": "no Guará",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-mulher",
+    "servicoLabel": "Personal Trainer Mulher",
+    "cidade": "aguas-claras",
+    "cidadeLabel": "Águas Claras",
+    "emLocal": "em Águas Claras",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-taf",
+    "servicoLabel": "Personal Trainer para TAF",
+    "cidade": "brasilia",
+    "cidadeLabel": "Brasília",
+    "emLocal": "em Brasília",
+    "estado": "DF",
+    "principal": true
+  },
+  {
+    "servico": "personal-trainer-para-taf",
+    "servicoLabel": "Personal Trainer para TAF",
+    "cidade": "asa-sul",
+    "cidadeLabel": "Asa Sul",
+    "emLocal": "na Asa Sul",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-taf",
+    "servicoLabel": "Personal Trainer para TAF",
+    "cidade": "asa-norte",
+    "cidadeLabel": "Asa Norte",
+    "emLocal": "na Asa Norte",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-taf",
+    "servicoLabel": "Personal Trainer para TAF",
+    "cidade": "sudoeste",
+    "cidadeLabel": "Sudoeste",
+    "emLocal": "no Sudoeste",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-taf",
+    "servicoLabel": "Personal Trainer para TAF",
+    "cidade": "noroeste",
+    "cidadeLabel": "Noroeste",
+    "emLocal": "no Noroeste",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-taf",
+    "servicoLabel": "Personal Trainer para TAF",
+    "cidade": "lago-sul",
+    "cidadeLabel": "Lago Sul",
+    "emLocal": "no Lago Sul",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-taf",
+    "servicoLabel": "Personal Trainer para TAF",
+    "cidade": "lago-norte",
+    "cidadeLabel": "Lago Norte",
+    "emLocal": "no Lago Norte",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-taf",
+    "servicoLabel": "Personal Trainer para TAF",
+    "cidade": "guara",
+    "cidadeLabel": "Guará",
+    "emLocal": "no Guará",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-taf",
+    "servicoLabel": "Personal Trainer para TAF",
+    "cidade": "aguas-claras",
+    "cidadeLabel": "Águas Claras",
+    "emLocal": "em Águas Claras",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "consultoria-online",
+    "servicoLabel": "Consultoria Online",
+    "cidade": "brasilia",
+    "cidadeLabel": "Brasília",
+    "emLocal": "em Brasília",
+    "estado": "DF",
+    "principal": true
+  },
+  {
+    "servico": "consultoria-online",
+    "servicoLabel": "Consultoria Online",
+    "cidade": "asa-sul",
+    "cidadeLabel": "Asa Sul",
+    "emLocal": "na Asa Sul",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "consultoria-online",
+    "servicoLabel": "Consultoria Online",
+    "cidade": "asa-norte",
+    "cidadeLabel": "Asa Norte",
+    "emLocal": "na Asa Norte",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "consultoria-online",
+    "servicoLabel": "Consultoria Online",
+    "cidade": "sudoeste",
+    "cidadeLabel": "Sudoeste",
+    "emLocal": "no Sudoeste",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "consultoria-online",
+    "servicoLabel": "Consultoria Online",
+    "cidade": "noroeste",
+    "cidadeLabel": "Noroeste",
+    "emLocal": "no Noroeste",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "consultoria-online",
+    "servicoLabel": "Consultoria Online",
+    "cidade": "lago-sul",
+    "cidadeLabel": "Lago Sul",
+    "emLocal": "no Lago Sul",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "consultoria-online",
+    "servicoLabel": "Consultoria Online",
+    "cidade": "lago-norte",
+    "cidadeLabel": "Lago Norte",
+    "emLocal": "no Lago Norte",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "consultoria-online",
+    "servicoLabel": "Consultoria Online",
+    "cidade": "guara",
+    "cidadeLabel": "Guará",
+    "emLocal": "no Guará",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "consultoria-online",
+    "servicoLabel": "Consultoria Online",
+    "cidade": "aguas-claras",
+    "cidadeLabel": "Águas Claras",
+    "emLocal": "em Águas Claras",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-para-projeto-fitness",
+    "servicoLabel": "Personal para Projeto Fitness",
+    "cidade": "brasilia",
+    "cidadeLabel": "Brasília",
+    "emLocal": "em Brasília",
+    "estado": "DF",
+    "principal": true
+  },
+  {
+    "servico": "personal-para-projeto-fitness",
+    "servicoLabel": "Personal para Projeto Fitness",
+    "cidade": "asa-sul",
+    "cidadeLabel": "Asa Sul",
+    "emLocal": "na Asa Sul",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-para-projeto-fitness",
+    "servicoLabel": "Personal para Projeto Fitness",
+    "cidade": "asa-norte",
+    "cidadeLabel": "Asa Norte",
+    "emLocal": "na Asa Norte",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-para-projeto-fitness",
+    "servicoLabel": "Personal para Projeto Fitness",
+    "cidade": "sudoeste",
+    "cidadeLabel": "Sudoeste",
+    "emLocal": "no Sudoeste",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-para-projeto-fitness",
+    "servicoLabel": "Personal para Projeto Fitness",
+    "cidade": "noroeste",
+    "cidadeLabel": "Noroeste",
+    "emLocal": "no Noroeste",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-para-projeto-fitness",
+    "servicoLabel": "Personal para Projeto Fitness",
+    "cidade": "lago-sul",
+    "cidadeLabel": "Lago Sul",
+    "emLocal": "no Lago Sul",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-para-projeto-fitness",
+    "servicoLabel": "Personal para Projeto Fitness",
+    "cidade": "lago-norte",
+    "cidadeLabel": "Lago Norte",
+    "emLocal": "no Lago Norte",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-para-projeto-fitness",
+    "servicoLabel": "Personal para Projeto Fitness",
+    "cidade": "guara",
+    "cidadeLabel": "Guará",
+    "emLocal": "no Guará",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-para-projeto-fitness",
+    "servicoLabel": "Personal para Projeto Fitness",
+    "cidade": "aguas-claras",
+    "cidadeLabel": "Águas Claras",
+    "emLocal": "em Águas Claras",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-reduzir-gordura",
+    "servicoLabel": "Personal Trainer para Reduzir Gordura",
+    "cidade": "brasilia",
+    "cidadeLabel": "Brasília",
+    "emLocal": "em Brasília",
+    "estado": "DF",
+    "principal": true
+  },
+  {
+    "servico": "personal-trainer-para-reduzir-gordura",
+    "servicoLabel": "Personal Trainer para Reduzir Gordura",
+    "cidade": "asa-sul",
+    "cidadeLabel": "Asa Sul",
+    "emLocal": "na Asa Sul",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-reduzir-gordura",
+    "servicoLabel": "Personal Trainer para Reduzir Gordura",
+    "cidade": "asa-norte",
+    "cidadeLabel": "Asa Norte",
+    "emLocal": "na Asa Norte",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-reduzir-gordura",
+    "servicoLabel": "Personal Trainer para Reduzir Gordura",
+    "cidade": "sudoeste",
+    "cidadeLabel": "Sudoeste",
+    "emLocal": "no Sudoeste",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-reduzir-gordura",
+    "servicoLabel": "Personal Trainer para Reduzir Gordura",
+    "cidade": "noroeste",
+    "cidadeLabel": "Noroeste",
+    "emLocal": "no Noroeste",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-reduzir-gordura",
+    "servicoLabel": "Personal Trainer para Reduzir Gordura",
+    "cidade": "lago-sul",
+    "cidadeLabel": "Lago Sul",
+    "emLocal": "no Lago Sul",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-reduzir-gordura",
+    "servicoLabel": "Personal Trainer para Reduzir Gordura",
+    "cidade": "lago-norte",
+    "cidadeLabel": "Lago Norte",
+    "emLocal": "no Lago Norte",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-reduzir-gordura",
+    "servicoLabel": "Personal Trainer para Reduzir Gordura",
+    "cidade": "guara",
+    "cidadeLabel": "Guará",
+    "emLocal": "no Guará",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-para-reduzir-gordura",
+    "servicoLabel": "Personal Trainer para Reduzir Gordura",
+    "cidade": "aguas-claras",
+    "cidadeLabel": "Águas Claras",
+    "emLocal": "em Águas Claras",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-blu-fit",
+    "servicoLabel": "Personal Trainer Blu Fit",
+    "cidade": "brasilia",
+    "cidadeLabel": "Brasília",
+    "emLocal": "em Brasília",
+    "estado": "DF",
+    "principal": true
+  },
+  {
+    "servico": "personal-trainer-blu-fit",
+    "servicoLabel": "Personal Trainer Blu Fit",
+    "cidade": "asa-sul",
+    "cidadeLabel": "Asa Sul",
+    "emLocal": "na Asa Sul",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-blu-fit",
+    "servicoLabel": "Personal Trainer Blu Fit",
+    "cidade": "asa-norte",
+    "cidadeLabel": "Asa Norte",
+    "emLocal": "na Asa Norte",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-blu-fit",
+    "servicoLabel": "Personal Trainer Blu Fit",
+    "cidade": "sudoeste",
+    "cidadeLabel": "Sudoeste",
+    "emLocal": "no Sudoeste",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-blu-fit",
+    "servicoLabel": "Personal Trainer Blu Fit",
+    "cidade": "noroeste",
+    "cidadeLabel": "Noroeste",
+    "emLocal": "no Noroeste",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-blu-fit",
+    "servicoLabel": "Personal Trainer Blu Fit",
+    "cidade": "lago-sul",
+    "cidadeLabel": "Lago Sul",
+    "emLocal": "no Lago Sul",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-blu-fit",
+    "servicoLabel": "Personal Trainer Blu Fit",
+    "cidade": "lago-norte",
+    "cidadeLabel": "Lago Norte",
+    "emLocal": "no Lago Norte",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-blu-fit",
+    "servicoLabel": "Personal Trainer Blu Fit",
+    "cidade": "guara",
+    "cidadeLabel": "Guará",
+    "emLocal": "no Guará",
+    "estado": "DF",
+    "principal": false
+  },
+  {
+    "servico": "personal-trainer-blu-fit",
+    "servicoLabel": "Personal Trainer Blu Fit",
+    "cidade": "aguas-claras",
+    "cidadeLabel": "Águas Claras",
+    "emLocal": "em Águas Claras",
+    "estado": "DF",
+    "principal": false
+  }
+]
