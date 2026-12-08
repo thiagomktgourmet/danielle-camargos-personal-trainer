@@ -29,11 +29,11 @@ const itens = ['Força', 'Disposição', 'Resultados'];
   }
 
   .mais {
-    color: var(--cor-roxo-marca);
-    font-size: 1.3em;
+    /* Celular (18px): lilás, para não usar roxo-marca em texto pequeno. */
+    color: var(--cor-lilas);
     font-weight: 600;
     line-height: 1;
-    margin-right: 6px;
+    margin-right: var(--esp-xs);
   }
 
   .barra {
@@ -44,9 +44,25 @@ const itens = ['Força', 'Disposição', 'Resultados'];
     transform: skewX(-30deg);
   }
 
+  /* Celular estreito: a faixa quebra linha; sem as barras (decorativas) não sobra barra solta no fim. */
+  @media (max-width: 479px) {
+    .faixa {
+      gap: var(--esp-xs) var(--esp-md);
+    }
+
+    .barra {
+      display: none;
+    }
+  }
+
   @media (min-width: 1024px) {
     .faixa {
       gap: var(--esp-lg);
+    }
+
+    /* Desktop (24px = texto grande): o "+" volta ao roxo do mock (3,7:1 ≥ 3:1). */
+    .mais {
+      color: var(--cor-roxo-marca);
     }
 
     .barra {

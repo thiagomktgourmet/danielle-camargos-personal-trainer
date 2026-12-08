@@ -38,7 +38,7 @@ const { itens } = Astro.props;
 
   li + li::before {
     content: '›';
-    margin-inline: 10px;
+    margin-inline: var(--esp-xs);
     color: var(--cor-lilas);
   }
 
@@ -48,7 +48,7 @@ const { itens } = Astro.props;
     min-height: 44px;
     text-decoration: underline;
     text-decoration-color: var(--cor-linha);
-    text-underline-offset: 4px;
+    text-underline-offset: var(--esp-2xs);
   }
 
   a:hover {

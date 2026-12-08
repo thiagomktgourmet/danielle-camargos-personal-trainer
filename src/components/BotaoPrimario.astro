@@ -28,7 +28,7 @@ const { href, texto, externo = false, class: classe } = Astro.props;
     align-items: center;
     gap: var(--esp-md);
     min-height: 64px;
-    padding: 8px 8px 8px 32px;
+    padding: var(--esp-xs) var(--esp-xs) var(--esp-xs) var(--esp-lg);
     border-radius: var(--raio-pill);
     background: var(--cor-roxo-marca);
     color: var(--cor-branco);
@@ -56,13 +56,14 @@ const { href, texto, externo = false, class: classe } = Astro.props;
   }
 
   .botao-primario:hover .circulo {
-    transform: translateX(4px);
+    transform: translateX(var(--esp-2xs));
   }
 
   @media (min-width: 1024px) {
     .botao-primario {
+      /* DESIGN.md › button-primary: 72px, padding 12 12 12 40. */
       min-height: 72px;
-      padding: 12px 12px 12px 40px;
+      padding: 12px 12px 12px var(--esp-lg);
     }
   }
 </style>

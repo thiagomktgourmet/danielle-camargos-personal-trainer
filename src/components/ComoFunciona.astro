@@ -83,15 +83,16 @@ const etapas = [
     gap: var(--esp-md);
   }
 
-  .icone {
+  li :global(.icone) {
     flex: none;
     color: var(--cor-lilas);
   }
 
   h3 {
-    font-size: 1.125rem;
+    font-size: var(--fs-titulo-item);
     font-weight: 600;
-    margin-bottom: 6px;
+    line-height: 1.3;
+    margin-bottom: var(--esp-xs);
   }
 
   p {

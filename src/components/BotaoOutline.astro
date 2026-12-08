@@ -27,9 +27,11 @@ const { href, texto, externo = false, class: classe } = Astro.props;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 12px;
+    flex: none;
+    gap: var(--esp-xs);
     min-height: 44px;
-    padding: 0 28px;
+    padding: 0 28px; /* DESIGN.md › button-outline */
+    white-space: nowrap;
     border: 1.5px solid var(--cor-roxo-marca);
     border-radius: var(--raio-pill);
     color: var(--cor-branco);
@@ -40,6 +42,7 @@ const { href, texto, externo = false, class: classe } = Astro.props;
   }
 
   .botao-outline :global(.seta) {
+    flex: none;
     color: var(--cor-lilas);
     transition: color var(--transicao);
   }

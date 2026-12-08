@@ -41,7 +41,7 @@ const outrosServicos = servicos().filter((s) => s.slug !== combo.servico);
   }
 
   h3 {
-    font-size: 1.125rem;
+    font-size: var(--fs-titulo-item);
     font-weight: 600;
     font-style: italic;
     margin-bottom: var(--esp-sm);
@@ -58,10 +58,10 @@ const outrosServicos = servicos().filter((s) => s.slug !== combo.servico);
     align-items: center;
     min-height: 44px;
     color: var(--cor-cinza-claro);
-    font-size: 0.9375rem;
+    font-size: var(--fs-pequeno);
     text-decoration: underline;
     text-decoration-color: var(--cor-linha);
-    text-underline-offset: 4px;
+    text-underline-offset: var(--esp-2xs);
   }
 
   a:hover {

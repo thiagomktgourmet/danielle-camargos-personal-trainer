@@ -93,14 +93,13 @@ const links = [
     align-items: center;
     justify-content: space-between;
     gap: var(--esp-md);
-    padding-block: var(--esp-md);
+    padding-block: var(--esp-sm);
   }
 
   .marca {
     display: block;
     width: 168px;
     flex: none;
-    padding-block: 6px;
   }
 
   .abrir {
@@ -108,7 +107,7 @@ const links = [
     place-items: center;
     width: 48px;
     height: 48px;
-    margin-right: -10px;
+    margin-right: calc(-1 * var(--esp-xs));
     border: 0;
     border-radius: var(--raio-pill);
     background: transparent;
@@ -162,8 +161,12 @@ const links = [
   }
 
   @media (min-width: 1100px) {
+    .barra {
+      padding-block: var(--esp-md);
+    }
+
     .marca {
-      width: 248px;
+      width: 200px;
     }
 
     .abrir {
@@ -174,7 +177,7 @@ const links = [
     .menu[data-aberto] {
       display: flex;
       align-items: center;
-      gap: var(--esp-lg);
+      gap: var(--esp-md);
       position: static;
       padding: 0;
       background: none;
@@ -184,20 +187,33 @@ const links = [
     .links {
       display: flex;
       align-items: center;
-      gap: 32px;
+      gap: var(--esp-md);
       margin: 0;
     }
 
     .links a {
       min-height: 44px;
       border: 0;
-      text-underline-offset: 6px;
+      white-space: nowrap;
+      text-underline-offset: var(--esp-xs);
     }
 
     .links a:hover {
       color: var(--cor-branco);
       text-decoration: underline;
       text-decoration-color: var(--cor-roxo-marca);
+    }
+  }
+
+  /* Logo do tamanho do mock (~1/4 da largura) quando o menu cabe folgado. */
+  @media (min-width: 1280px) {
+    .marca {
+      width: 320px;
+    }
+
+    .menu,
+    .menu[data-aberto] {
+      gap: var(--esp-lg);
     }
   }
 </style>

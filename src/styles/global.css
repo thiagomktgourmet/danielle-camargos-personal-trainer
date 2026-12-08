@@ -22,6 +22,11 @@ html {
   scroll-padding-top: var(--esp-md);
 }
 
+::selection {
+  background: var(--cor-roxo-marca);
+  color: var(--cor-branco);
+}
+
 body {
   min-height: 100vh;
   background: var(--cor-preto);
@@ -58,7 +63,7 @@ textarea {
 
 :focus-visible {
   outline: 2px solid var(--cor-lilas);
-  outline-offset: 3px;
+  outline-offset: var(--esp-2xs);
 }
 
 .sr-only {
@@ -78,7 +83,10 @@ textarea {
   left: var(--esp-sm);
   top: -100px;
   z-index: 100;
-  padding: 12px 20px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 var(--esp-md);
   border-radius: var(--raio-pill);
   background: var(--cor-branco);
   color: var(--cor-preto);
@@ -159,7 +167,7 @@ textarea {
 .link-texto {
   color: var(--cor-lilas);
   text-decoration: underline;
-  text-underline-offset: 3px;
+  text-underline-offset: var(--esp-2xs);
 }
 
 @media (prefers-reduced-motion: reduce) {

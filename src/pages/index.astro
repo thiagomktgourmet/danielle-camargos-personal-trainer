@@ -144,6 +144,7 @@ const perguntas: FaqItem[] = [
     margin-top: var(--esp-xl);
   }
 
+
   .titulo-secao {
     margin-top: var(--esp-sm);
   }
@@ -173,7 +174,7 @@ const perguntas: FaqItem[] = [
   .regioes a {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: var(--esp-sm);
     min-height: 48px;
     border-bottom: 1px solid var(--cor-linha);
     text-decoration: none;
@@ -210,20 +211,70 @@ const perguntas: FaqItem[] = [
       grid-template-columns: repeat(2, 1fr);
     }
 
+    .cards > li:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+
+    /* 13 serviços: o último card ocupa a linha inteira e vira horizontal, em vez de ficar órfão. */
+    .cards > li:last-child:nth-child(odd) :global(.card) {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      grid-template-areas:
+        'icone titulo mais'
+        'icone texto mais';
+      column-gap: var(--esp-md);
+      row-gap: var(--esp-xs);
+      align-items: center;
+    }
+
+    .cards > li:last-child:nth-child(odd) :global(.card > svg) {
+      grid-area: icone;
+    }
+
+    .cards > li:last-child:nth-child(odd) :global(.card h3) {
+      grid-area: titulo;
+      align-self: end;
+    }
+
+    .cards > li:last-child:nth-child(odd) :global(.card p) {
+      grid-area: texto;
+      align-self: start;
+    }
+
+    .cards > li:last-child:nth-child(odd) :global(.card .mais) {
+      grid-area: mais;
+    }
+
     .regioes {
       grid-template-columns: repeat(2, 1fr);
     }
   }
 
   @media (min-width: 1024px) {
+    /* Benefícios logo abaixo do botão; a faixa "+ Força" desce para a base do hero.
+       O espaço entre os dois cresce com a tela (mínimo 24px), como no mock. */
     .hero-rodape {
       flex: 1;
       align-content: space-between;
-      margin-top: var(--esp-xl);
+      gap: var(--esp-md);
+      margin-top: var(--esp-lg);
     }
 
     .cards {
       grid-template-columns: repeat(3, 1fr);
+    }
+
+    /* Em 3 colunas o reset do 2-colunas não vale: só o 13º (3n+1) ocupa a linha. */
+    .cards > li:last-child:nth-child(odd):not(:nth-child(3n + 1)) {
+      grid-column: auto;
+    }
+
+    .cards > li:last-child:nth-child(odd):not(:nth-child(3n + 1)) :global(.card) {
+      display: flex;
+    }
+
+    .cards > li:last-child:nth-child(3n + 1) {
+      grid-column: 1 / -1;
     }
 
     .areas {

@@ -96,14 +96,15 @@ const idCurva = `curva-${variante}`;
     object-position: 62% 0;
   }
 
-  /* Escurece a foto no celular para o texto ler bem por cima. */
+  /* Celular: a foto (colorida) fica atrás do texto. Véu mais leve no alto, onde a foto
+     respira, e mais denso na faixa do texto e na base, onde a leitura precisa de contraste. */
   .fundo::after {
     content: '';
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(180deg, rgb(20 20 20 / 0.55) 0%, rgb(20 20 20 / 0.72) 45%, var(--cor-preto) 100%),
-      linear-gradient(90deg, rgb(20 20 20 / 0.6) 0%, rgb(20 20 20 / 0) 100%);
+      linear-gradient(180deg, rgb(20 20 20 / 0.3) 0%, rgb(20 20 20 / 0.62) 40%, rgb(20 20 20 / 0.7) 70%, var(--cor-preto) 100%),
+      linear-gradient(90deg, rgb(20 20 20 / 0.5) 0%, rgb(20 20 20 / 0) 75%);
   }
 
   .fundo :global(.dc) {
@@ -120,9 +121,9 @@ const idCurva = `curva-${variante}`;
     padding-bottom: var(--esp-xl);
   }
 
-  /* Home: header sobreposto (altura ~92px no celular). */
+  /* Home: header sobreposto (80px no celular) + 24px de respiro. */
   .hero--home .conteudo {
-    padding-top: 108px;
+    padding-top: calc(var(--esp-2xl) + var(--esp-md));
     padding-bottom: var(--esp-xl);
   }
 
@@ -141,14 +142,14 @@ const idCurva = `curva-${variante}`;
   }
 
   .hero--compacta .titulo {
-    font-size: calc(var(--fs-display) * 0.82);
-    line-height: 1.08;
+    font-size: var(--fs-display-compacta);
+    line-height: 1.1;
   }
 
   .curva {
     width: min(320px, 80%);
     height: auto;
-    margin: var(--esp-sm) 0 var(--esp-md) 4%;
+    margin: var(--esp-sm) 0 var(--esp-md) var(--esp-lg);
   }
 
   .subtitulo {
@@ -166,6 +167,20 @@ const idCurva = `curva-${variante}`;
   @media (min-width: 1024px) {
     .hero--home {
       min-height: min(100svh, 980px);
+    }
+
+    /* Arco roxo fino do canto inferior esquerdo do mock: nasce na borda e some em degradê. */
+    .hero--home::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      z-index: -1;
+      width: min(36vw, 440px);
+      aspect-ratio: 440 / 96;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 96' fill='none'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='440' y2='0' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%23AA25F2'/%3E%3Cstop offset='.5' stop-color='%23AA25F2' stop-opacity='.7'/%3E%3Cstop offset='1' stop-color='%23C4A5FF' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M-4 100C10 30 40 14 160 10 260 7 360 8 436 10' stroke='url(%23a)' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E")
+        no-repeat left bottom / 100% 100%;
+      pointer-events: none;
     }
 
     .fundo::after {
@@ -197,9 +212,10 @@ const idCurva = `curva-${variante}`;
       opacity: 1;
     }
 
+    /* Header do desktop tem 104px (logo 56px + 2×24px); o texto começa 40px abaixo. */
     .hero--home .conteudo {
-      padding-top: 180px;
-      padding-bottom: var(--esp-lg);
+      padding-top: calc(var(--esp-2xl) + var(--esp-xl));
+      padding-bottom: var(--esp-md);
       min-height: inherit;
       display: flex;
       flex-direction: column;
