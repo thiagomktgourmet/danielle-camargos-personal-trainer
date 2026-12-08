@@ -1,0 +1,26 @@
+{
+  "title": "Personal para Projeto Fitness em Brasília",
+  "description": "Tem um objetivo com data marcada? Projeto fitness com personal em Brasília, com etapas e acompanhamento a domicílio. Agende pelo WhatsApp.",
+  "h1": "Projeto fitness em Brasília com acompanhamento de personal",
+  "hero_subtitle": "Um casamento, uma viagem, uma volta aos treinos depois de anos? Divida a meta em etapas e tenha alguém conferindo cada uma.",
+  "destaques": [
+    "Meta com data, dividida em fases com foco claro em cada uma",
+    "Revisões de percurso para ajustar o plano quando a vida muda",
+    "Aulas a domicílio e ao ar livre nas regiões atendidas de Brasília"
+  ],
+  "sobre_texto": "Projeto fitness é o nome que damos a um objetivo com começo, meio e fim. Pode ser chegar mais disposto ao casamento, preparar o corpo para uma trilha na Chapada dos Veadeiros, completar a primeira corrida de rua ou simplesmente voltar a treinar depois de um período parado. O que une esses casos é ter uma data no horizonte. A Danielle Camargos parte dessa data, olha para o seu ponto de partida e divide o caminho em fases. Cada fase tem um foco: base de força, condicionamento, técnica, ou manutenção na reta final.\n\nO acompanhamento é presencial a domicílio, em oito regiões do DF, e pode ganhar sessões externas. O Parque da Cidade Sarah Kubitschek serve para treinos de resistência. A orla do Lago Paranoá, perto da Ponte JK, rende caminhadas e corridas com vista aberta. Em casa ou no prédio, o foco fica no fortalecimento. Ao fim de cada fase, vocês revisam o que funcionou e o que precisa mudar. Um projeto bem feito não promete um corpo específico. Ele entrega organização, constância e alguém atento para você não abandonar o plano na terceira semana.",
+  "faq": [
+    {
+      "pergunta": "Quanto custa um projeto fitness com personal em Brasília?",
+      "resposta": "O valor depende da duração do projeto, de quantas aulas por semana ele exige e da região onde você mora. Um projeto curto, com treinos frequentes, se organiza de um jeito; um plano de vários meses, de outro. A Danielle desenha a proposta junto com você depois da avaliação. Chame pelo WhatsApp para agendar e contar qual é a sua meta."
+    },
+    {
+      "pergunta": "Qual o prazo mínimo para começar um projeto fitness?",
+      "resposta": "Não há prazo mínimo fixo, mas quanto mais tempo até a data, mais tranquila é a progressão. Com poucas semanas, o foco vira disposição, postura e hábito, sem exageros que levem a lesão. Com alguns meses, dá para construir força e condicionamento com calma. Na avaliação, a Danielle diz com honestidade o que cabe no tempo disponível."
+    },
+    {
+      "pergunta": "O projeto inclui dieta?",
+      "resposta": "Não. A Danielle cuida do treino, e a alimentação deve ser orientada por nutricionista. Se você já acompanha com um profissional da nutrição, ótimo: o treino é planejado para conversar com esse plano. Se ainda não tem, ela pode indicar que você procure um, sobretudo quando o projeto envolve mudança de composição corporal ou provas de resistência."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "title": "Personal para Projeto Fitness no Guará",
+  "description": "Seu médico recomendou começar a se exercitar? Projeto fitness no Guará com metas por etapa e treino em casa ou no parque. Agende pelo WhatsApp.",
+  "h1": "Projeto fitness no Guará para quem recebeu o recado do check-up",
+  "hero_subtitle": "Saiu do check-up com a recomendação de se mexer mais? Um projeto com começo, meio e próxima consulta, feito no seu ritmo.",
+  "destaques": [
+    "Projeto alinhado às orientações do seu médico",
+    "Metas por etapa até a próxima consulta de rotina",
+    "Caminhadas no Parque Ezechias Heringer e treino em casa"
+  ],
+  "sobre_texto": "Muitos projetos fitness começam no consultório. O exame de rotina mostra pressão alta, colesterol fora do ideal ou glicemia pedindo atenção, e o médico recomenda atividade física regular. A orientação é clara, mas o caminho nem sempre. No Guará, a Danielle Camargos converte essa recomendação em projeto, com uma data natural de chegada: a próxima consulta. Até lá, o objetivo é criar uma rotina de exercícios segura, compatível com as orientações médicas, e que você consiga manter quando o projeto acabar. Ninguém aqui vai culpar você pelos números do exame.\n\nAs aulas acontecem em casa, no Guará I ou no Guará II, com material simples. A primeira etapa é de adaptação, com exercícios de força leves e caminhadas curtas. Depois, a duração e a intensidade aumentam aos poucos, sempre observando como você se sente. O Parque Ezechias Heringer, o Parque do Guará, é ótimo para as caminhadas que entram no plano nos dias sem aula. Quem prefere misturar a atividade com a rotina pode até ir a pé até a Feira do Guará nos dias de compras. O projeto não substitui o tratamento médico; ele trabalha junto com ele.",
+  "faq": [
+    {
+      "pergunta": "Quanto custa um projeto fitness no Guará?",
+      "resposta": "O valor depende de quantas aulas por semana o projeto terá, da duração de cada uma e do tempo até a meta. Um projeto voltado à saúde costuma combinar aulas presenciais com caminhadas que você faz sozinho. Com a avaliação feita, a Danielle mostra o formato sugerido. Agende pelo WhatsApp e, se puder, tenha em mãos as orientações do seu médico."
+    },
+    {
+      "pergunta": "Tenho pressão alta. Posso treinar?",
+      "resposta": "Na maioria dos casos, sim, e a atividade física costuma fazer parte das recomendações para quem tem pressão alta. Mas é essencial ter a liberação do seu médico e seguir o tratamento indicado. Durante as aulas, a intensidade é controlada, e a Danielle observa sinais como falta de ar, tontura ou dor. Qualquer sintoma diferente interrompe o treino."
+    },
+    {
+      "pergunta": "Em quanto tempo os exames melhoram?",
+      "resposta": "Não é possível prever. A resposta varia de pessoa para pessoa e depende de tratamento, alimentação, sono, genética e regularidade dos exercícios. Quem acompanha os números é o seu médico, nas consultas de rotina. O papel do projeto é cuidar para que a parte do exercício seja feita de forma constante e segura até lá."
+    }
+  ]
+}

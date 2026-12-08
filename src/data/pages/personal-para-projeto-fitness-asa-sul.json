@@ -1,0 +1,26 @@
+{
+  "title": "Personal para Projeto Fitness na Asa Sul",
+  "description": "Projeto fitness na Asa Sul: da primeira corrida no Eixão Sul a uma prova de rua, com etapas e personal a domicílio. Agende pelo WhatsApp.",
+  "h1": "Projeto fitness na Asa Sul: da caminhada à sua primeira corrida",
+  "hero_subtitle": "Sempre quis correr uma prova de rua, mas nunca passou da primeira semana? Um projeto com data, etapas e alguém conferindo o caminho.",
+  "destaques": [
+    "Projeto com data de prova e etapas semanais definidas",
+    "Rodagens no Eixão Sul e no Parque da Cidade",
+    "Fortalecimento no apartamento para proteger joelhos e quadril"
+  ],
+  "sobre_texto": "Muita gente na Asa Sul vê os corredores passando pelo Eixão aos domingos e pensa: um dia eu faço isso. O projeto fitness com a Danielle Camargos troca esse um dia por uma data. Você escolhe uma prova de rua no calendário de Brasília, de distância compatível com o seu momento, e o plano é montado de trás para frente. Primeiro vem a fase de base, com caminhadas alternadas com trotes curtos. Depois, o tempo de corrida contínua aumenta aos poucos. Na reta final, o treino simula o ritmo da prova e reduz o volume para você chegar descansado.\n\nA superquadra é o ponto de partida. O fortalecimento acontece no apartamento ou no pilotis, com exercícios para quadril, joelhos, tornozelos e tronco, que sustentam a corrida e reduzem o risco de dor. As rodagens longas usam o Eixão Sul, fechado para carros aos domingos e feriados, e as trilhas do Parque da Cidade Sarah Kubitschek, logo ao lado. Ao fim de cada etapa, vocês conferem o que avançou. Se uma semana de trabalho atrapalhar, o projeto se reorganiza sem perder a data de vista. O objetivo é cruzar a linha de chegada inteiro, e com vontade de correr a próxima.",
+  "faq": [
+    {
+      "pergunta": "Quanto custa um projeto fitness com personal na Asa Sul?",
+      "resposta": "O valor depende da duração do projeto, de quantas aulas presenciais por semana ele inclui e de quanto do treino você faz sozinho com orientação. Um projeto para uma prova daqui a poucos meses tem formato diferente de um projeto mais longo. A Danielle apresenta a proposta depois da avaliação. Chame pelo WhatsApp para começar."
+    },
+    {
+      "pergunta": "Quanto tempo preciso para me preparar para a primeira corrida?",
+      "resposta": "Depende de onde você parte. Quem já caminha com regularidade avança mais rápido do que quem está parado há anos. Em geral, vale escolher uma prova com folga de alguns meses, para construir a base sem pressa e sem lesão. Na avaliação, a Danielle olha seu condicionamento atual e sugere uma data realista para o objetivo."
+    },
+    {
+      "pergunta": "Tenho dor no joelho. Posso começar a correr?",
+      "resposta": "Primeiro, é importante entender a causa da dor com um médico ou fisioterapeuta. Muitas dores melhoram com fortalecimento de quadril e coxa, e por isso o projeto começa com essa parte. Com a liberação profissional, a corrida entra aos poucos, em superfícies mais regulares e com volume controlado. Se a dor voltar, o plano recua e se adapta."
+    }
+  ]
+}
